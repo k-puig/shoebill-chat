@@ -1,0 +1,21 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    container_name: shoebill-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: shoebill
+      POSTGRES_PASSWORD: shoebill
+      POSTGRES_DB: shoebill
+    ports:
+      - "5432:5432"
+    volumes:
+      - shoebill-pg-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U shoebill -d shoebill"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  shoebill-pg-data:

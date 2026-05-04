@@ -1,0 +1,4 @@
+{
+	"extends": "@shoebill/config/tsconfig/bun",
+	"include": ["src"]
+}

@@ -1,0 +1,28 @@
+{
+	"name": "@shoebill/api-client",
+	"version": "0.0.0",
+	"private": true,
+	"type": "module",
+	"exports": {
+		".": "./src/index.ts",
+		"./treaty": "./src/treaty.ts",
+		"./query": "./src/query.ts",
+		"./auth": "./src/auth.ts"
+	},
+	"scripts": {
+		"check-types": "tsc --noEmit"
+	},
+	"dependencies": {
+		"@elysiajs/eden": "^1.4.9",
+		"@tanstack/react-query": "^5.100.9",
+		"better-auth": "^1.6.9"
+	},
+	"devDependencies": {
+		"@shoebill/api-gateway": "workspace:*",
+		"@shoebill/config": "workspace:*",
+		"react": "^19.2.5"
+	},
+	"peerDependencies": {
+		"react": "^19.2.5"
+	}
+}

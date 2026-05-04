@@ -1,0 +1,26 @@
+{
+	"name": "@shoebill/api-gateway",
+	"version": "0.0.0",
+	"private": true,
+	"type": "module",
+	"exports": {
+		".": "./src/types.ts"
+	},
+	"scripts": {
+		"check-types": "tsc --noEmit",
+		"dev": "bun --env-file=../../.env --watch src/index.ts",
+		"start": "bun --env-file=../../.env src/index.ts",
+		"build": "bun build src/index.ts --target=bun --outdir=dist"
+	},
+	"dependencies": {
+		"@elysiajs/cors": "^1.4.2",
+		"@elysiajs/openapi": "^1.4.0",
+		"@shoebill/auth": "workspace:*",
+		"@shoebill/contracts": "workspace:*",
+		"elysia": "^1.4.28"
+	},
+	"devDependencies": {
+		"@shoebill/config": "workspace:*",
+		"@types/bun": "^1.3.13"
+	}
+}
