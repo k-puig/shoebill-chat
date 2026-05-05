@@ -1,0 +1,29 @@
+{
+  "name": "@shoebill/example",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Hello world gRPC server",
+  "exports": {
+    ".": "./src/types.ts"
+  },
+  "scripts": {
+    "check-types": "tsc --noEmit",
+    "dev": "bun --env-file=../../.env --watch src/index.ts",
+    "start": "bun --env-file=../../.env src/index.ts",
+    "build": "bun build src/index.ts --target=bun --outdir=dist"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@connectrpc/connect": "^2.1.1",
+    "@connectrpc/connect-node": "^2.1.1",
+    "@connectrpc/connect-web": "^2.1.1",
+    "@connectrpc/validate": "^0.2.0",
+    "@shoebill/protos": "workspace:*"
+  },
+  "devDependencies": {
+    "@shoebill/config": "workspace:*",
+    "@types/bun": "^1.3.13"
+  }
+}
