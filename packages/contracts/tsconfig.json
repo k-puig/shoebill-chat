@@ -1,4 +1,0 @@
-{
-	"extends": "@shoebill/config/tsconfig/base",
-	"include": ["src"]
-}

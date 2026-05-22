@@ -1,4 +1,0 @@
-{
-	"extends": "@shoebill/config/tsconfig/web",
-	"include": ["src", "vite.config.ts"]
-}

@@ -1,4 +1,0 @@
-{
-	"extends": "@shoebill/config/tsconfig/bun",
-	"include": ["src", "drizzle.config.ts"]
-}
