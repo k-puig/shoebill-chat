@@ -31,9 +31,9 @@
           pname = "shoebill-pkg";
           version = "0.0.1";
           src = ./.;
-          buildInputs = [
-            pkgs.deno
-            pkgs.deno.denort
+          buildInputs = with pkgs; [
+            deno
+            deno.denort
           ];
 
           dontStrip = true;
@@ -41,12 +41,16 @@
           buildPhase = ''
             runHook prebuild
 
+            export DENORT_BIN=${pkgs.deno.denort}/bin/denort
+
             cd apps/api-gateway
-            DENORT_BIN=${pkgs.deno.denort}/bin/denort deno compile \
+            deno compile \
                 --allow-net \
                 --allow-env \
                 --output=shoebill-api \
                 src/main.ts
+
+            cd ../..
 
             runHook postBuild
           '';
@@ -55,7 +59,7 @@
             runHook preInstall
 
             mkdir -p $out/bin
-            cp shoebill-api $out/bin/
+            cp apps/api-gateway/shoebill-api $out/bin/
 
             runHook postInstall
           '';
