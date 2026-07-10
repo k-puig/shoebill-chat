@@ -4,15 +4,6 @@ import { MainServiceAdapter } from './main-service-adapter.ts'
 import { SendMessageRequestDto } from "@service/chat/rest-dto/request/send-message-request-dto.ts";
 import { UpdateMessageRequestDto } from "@service/chat/rest-dto/request/update-message-request-dto.ts";
 
-export function add(a: number, b: number): number {
-  return a + b;
-}
-
-// Learn more at https://docs.deno.com/runtime/manual/examples/module_metadata#concepts
-if (import.meta.main) {
-  console.log("Add 2 + 3 =", add(2, 3));
-}
-
 const app = new Hono()
 const serviceAdapter = new MainServiceAdapter()
 app.use(logger())
@@ -49,5 +40,9 @@ app.patch('/message/:id', async (c) => {
   if(response.success) c.status(200)
   return c.json(response)
 })
+
+if (import.meta.main) {
+  Deno.serve({ port: 3000 }, app.fetch);
+}
 
 export default app

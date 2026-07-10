@@ -6,7 +6,7 @@ COPY . /shoebill
 
 WORKDIR /shoebill/apps/web
 
-RUN nix develop -c deno run build
+RUN nix develop .#prod -c deno run build
 
 FROM nginx:alpine
 

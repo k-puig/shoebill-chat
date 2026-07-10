@@ -2,23 +2,19 @@ FROM nixos/nix:latest AS builder
 
 RUN echo "experimental-features = nix-command flakes" >> /etc/nix/nix.conf
 
-COPY ./. /shoebill
 WORKDIR /shoebill
+COPY flake.nix flake.lock .
+COPY apps/api-gateway ./apps/api-gateway
 
-RUN nix build .
+WORKDIR /shoebill/apps/api-gateway
+RUN nix develop .#prod -c deno compile \
+    --allow-net \
+    --allow-env \
+    --output shoebill-api \
+    src/main.ts
 
-RUN mkdir -p /runtime/nix/store /runtime/tmp \
- && chmod 1777 /runtime/tmp \
- && cp /shoebill/result/bin/shoebill-api /runtime/shoebill-api \
- && nix path-info -r /shoebill/result \
-    | while read -r path; do \
-        cp -a "$path" /runtime/nix/store/; \
-      done
+FROM debian:trixie-slim
 
-FROM scratch
+COPY --from=builder /shoebill/apps/api-gateway/shoebill-api /usr/local/bin/shoebill-api
 
-WORKDIR /
-
-COPY --from=builder /runtime /
-
-CMD [ "/shoebill-api" ]
+CMD ["/usr/local/bin/shoebill-api"]
