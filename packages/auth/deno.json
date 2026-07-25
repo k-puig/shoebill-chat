@@ -5,6 +5,7 @@
   },
   "imports": {
     "@std/assert": "jsr:@std/assert@1",
-    "better-auth": "npm:better-auth@^1.6.25"
+    "better-auth": "npm:better-auth@^1.6.25",
+    "@shoebill/drizzle": "../drizzle"
   }
 }

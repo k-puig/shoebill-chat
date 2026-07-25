@@ -1,6 +1,6 @@
 //TODO: this will need a better import path
 //      https://docs.deno.com/runtime/fundamentals/workspaces/
-import { db } from "../../../packages/drizzle/src/index.ts";
+import { db } from "@shoebill/drizzle/src/index.ts";
 import { drizzleAdapter } from "better-auth/adapters/drizzle";
 import { username } from "better-auth/plugins";
 
