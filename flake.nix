@@ -21,8 +21,12 @@
           default = pkgs.mkShell {
             buildInputs = with pkgs; [
               deno
+              valkey
+              apacheKafka
+
               nil
               nixd
+              nginx-language-server
             ];
           };
 

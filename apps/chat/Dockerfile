@@ -3,7 +3,7 @@ FROM nixos/nix:latest AS builder
 RUN echo "experimental-features = nix-command flakes" >> /etc/nix/nix.conf
 
 WORKDIR /shoebill
-COPY flake.nix flake.lock .
+COPY flake.nix flake.lock ./
 COPY apps/chat ./apps/chat
 
 WORKDIR /shoebill/apps/chat
