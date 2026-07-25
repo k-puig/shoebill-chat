@@ -10,5 +10,6 @@
     "nixd",
     "json-language-server",
     "tailwindcss-language-server",
+    "!vtsls"
   ],
 }
