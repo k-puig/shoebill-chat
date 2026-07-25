@@ -8,32 +8,36 @@ import { UpdateMessageRequestDto } from "@service/chat/rest-dto/request/update-m
 
 //encapulsation layer
 export class MainServiceAdapter {
-    private readonly fetchUserService = new FetchUserService()
-    private readonly messageService = new MessageService();
+  private readonly fetchUserService = new FetchUserService();
+  private readonly messageService = new MessageService();
 
-    async fetchUser(userId: string): Promise<FetchUserResponse> {
-        return await this.fetchUserService.fetchUser(userId)
-    }
+  async fetchUser(userId: string): Promise<FetchUserResponse> {
+    return await this.fetchUserService.fetchUser(userId);
+  }
 
-    async fetchUsers(serverId: string): Promise<FetchUserResponse[]>{
-        return await this.fetchUserService.fetchUsers(serverId)
-    }
+  async fetchUsers(serverId: string): Promise<FetchUserResponse[]> {
+    return await this.fetchUserService.fetchUsers(serverId);
+  }
 
-    async sendMessage(message: SendMessageRequestDto): Promise<SuccessFailureMessageDto>{
-        return await this.messageService.sendMessage(message)
-    }
+  async sendMessage(
+    message: SendMessageRequestDto,
+  ): Promise<SuccessFailureMessageDto> {
+    return await this.messageService.sendMessage(message);
+  }
 
-    async fetchMessage(messageId: string): Promise<FetchMessageResponseDto>{
-        return await this.messageService.fetchMessage(messageId)
-    }
+  async fetchMessage(messageId: string): Promise<FetchMessageResponseDto> {
+    return await this.messageService.fetchMessage(messageId);
+  }
 
-    async deleteMessage(messageId: string): Promise<SuccessFailureMessageDto>{
-        return await this.messageService.deleteMessage(messageId)
-    }
+  async deleteMessage(messageId: string): Promise<SuccessFailureMessageDto> {
+    return await this.messageService.deleteMessage(messageId);
+  }
 
-    async updateMessage(message: UpdateMessageRequestDto): Promise<SuccessFailureMessageDto>{
-        return await this.messageService.updateMessage(message)
-    }
+  async updateMessage(
+    message: UpdateMessageRequestDto,
+  ): Promise<SuccessFailureMessageDto> {
+    return await this.messageService.updateMessage(message);
+  }
 }
 
-export const mainServiceAdapter = new MainServiceAdapter()
+export const mainServiceAdapter = new MainServiceAdapter();

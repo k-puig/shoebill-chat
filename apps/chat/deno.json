@@ -1,4 +1,5 @@
 {
+  "name": "@shoebill/chat",
   "tasks": {
     "dev": "deno run --watch src/main-test.ts",
     "app": "deno serve src/main.ts"

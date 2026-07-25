@@ -1,3 +1,3 @@
 export interface FetchUserRequestDto {
-    userId: string
+  userId: string;
 }

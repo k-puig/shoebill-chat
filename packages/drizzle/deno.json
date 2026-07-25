@@ -1,4 +1,5 @@
 {
+  "name": "@shoebill/drizzle",
   "tasks": {
     "dev": "deno run --watch --allow-net src/main.ts"
   },

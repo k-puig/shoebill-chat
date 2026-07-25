@@ -1,4 +1,4 @@
-import { integer, pgTable, pgEnum, varchar } from "drizzle-orm/pg-core";
+import { integer, pgEnum, pgTable, varchar } from "drizzle-orm/pg-core";
 import { guildsTable } from "./guild.ts";
 
 export const channelTypesEnum = pgEnum("channel_types", ["voice", "text"]);
@@ -8,5 +8,5 @@ export const channelsTable = pgTable("channels", {
   name: varchar({ length: 255 }).notNull(),
   description: varchar({ length: 255 }),
   type: channelTypesEnum().default("text"),
-  guildId: integer("guild_id").references(() => guildsTable.id)
+  guildId: integer("guild_id").references(() => guildsTable.id),
 });

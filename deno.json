@@ -1,0 +1,25 @@
+{
+  "name": "@shoebill/shoebill-chat",
+  "workspace": [
+    "apps/api-gateway",
+    "apps/chat",
+    "apps/sockets",
+    "apps/web",
+    "packages/drizzle",
+    "services/auth"
+  ],
+  "lint": {
+    "rules": {
+      "tags": ["recommended"],
+      "include": [
+        "no-debugger",
+        "indent-style"
+      ],
+      "exclude": [
+        "no-explicit-any",
+        "jsx-button-has-type",
+        "require-await"
+      ]
+    }
+  }
+}

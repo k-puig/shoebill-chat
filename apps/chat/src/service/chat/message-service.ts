@@ -3,54 +3,65 @@ import { SendMessageRequestDto } from "@service/chat/rest-dto/request/send-messa
 import { FetchMessageResponseDto } from "@service/chat/rest-dto/response/message-response.ts";
 import { UpdateMessageRequestDto } from "@service/chat/rest-dto/request/update-message-request-dto.ts";
 
-//TODO: for now this mono service will be fine, but eventually i'd like to 
+//TODO: for now this mono service will be fine, but eventually i'd like to
 //      split this into it's own separate classes. Maybe flatten it one more
 //      makes maintainance way better
 export class MessageService {
-    async sendMessage(message: SendMessageRequestDto): Promise<SuccessFailureMessageDto>{
-        const { senderId, text} = message
-        
-        console.log(`TODO: add more logic for sending message like db shit: ${senderId}, ${text}`)
+  async sendMessage(
+    message: SendMessageRequestDto,
+  ): Promise<SuccessFailureMessageDto> {
+    const { senderId, text } = message;
 
-        const response: SuccessFailureMessageDto = {
-            success: true,
-            message: 'Sent Message successfully'
-        }
-        return response
-    }
+    console.log(
+      `TODO: add more logic for sending message like db shit: ${senderId}, ${text}`,
+    );
 
-    async fetchMessage(messageId: string): Promise<FetchMessageResponseDto> {
-        console.log(`TODO: add more logic for sending messages like db shit: ${messageId}`)
+    const response: SuccessFailureMessageDto = {
+      success: true,
+      message: "Sent Message successfully",
+    };
+    return response;
+  }
 
-        const response: FetchMessageResponseDto = {
-            senderId: 'TUNG TUNG TUNG',
-            text: 'OOOGA BOOGA',
-            sentAt: new Date(),
-            updatedAt: null
-        }
-        return response
-    }
+  async fetchMessage(messageId: string): Promise<FetchMessageResponseDto> {
+    console.log(
+      `TODO: add more logic for sending messages like db shit: ${messageId}`,
+    );
 
-    async deleteMessage(messageId: string): Promise<SuccessFailureMessageDto>{
-        
-        console.log(`TODO: add more logic for deleting message like db shit: ${messageId}`)
+    const response: FetchMessageResponseDto = {
+      senderId: "TUNG TUNG TUNG",
+      text: "OOOGA BOOGA",
+      sentAt: new Date(),
+      updatedAt: null,
+    };
+    return response;
+  }
 
-        const response: SuccessFailureMessageDto = {
-            success: true,
-            message: 'Deleted Message successfully'
-        }
-        return response
-    }
+  async deleteMessage(messageId: string): Promise<SuccessFailureMessageDto> {
+    console.log(
+      `TODO: add more logic for deleting message like db shit: ${messageId}`,
+    );
 
-    async updateMessage(message: UpdateMessageRequestDto): Promise<SuccessFailureMessageDto>{
-        const { messageId, senderId, text} = message
-        
-        console.log(`TODO: add more logic for updating message like db shit: ${senderId}, ${messageId}, ${text}`)
+    const response: SuccessFailureMessageDto = {
+      success: true,
+      message: "Deleted Message successfully",
+    };
+    return response;
+  }
 
-        const response: SuccessFailureMessageDto = {
-            success: true,
-            message: 'Updated Message successfully'
-        }
-        return response
-    }
+  async updateMessage(
+    message: UpdateMessageRequestDto,
+  ): Promise<SuccessFailureMessageDto> {
+    const { messageId, senderId, text } = message;
+
+    console.log(
+      `TODO: add more logic for updating message like db shit: ${senderId}, ${messageId}, ${text}`,
+    );
+
+    const response: SuccessFailureMessageDto = {
+      success: true,
+      message: "Updated Message successfully",
+    };
+    return response;
+  }
 }
