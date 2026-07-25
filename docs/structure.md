@@ -1,14 +1,18 @@
 # Structures 
 This doc is to help incoming devs figure out why the fuck we managed it like this
 
-TODO: fill this out
+## Monorepo Layout
 
-## Services
+The repo follows a traditional Deno monorepo pattern with three top-level directories:
 
-UNSURE. has business logic for each domain.  
+### `./apps` - Applications
 
-# APT
+Public facing clients and APIs.
 
-has all http servers, defining HTTP routes (like a gateway?)
+### `./packages` - Shared Code
 
-# Web
+Shared code.
+
+### `./services` - Internal Services
+
+Backend services that are not meant to be publicly-accessible.
