@@ -2,6 +2,7 @@
 //      https://docs.deno.com/runtime/fundamentals/workspaces/
 import { db } from "../../../packages/drizzle/src/index.ts"
 import { drizzleAdapter } from "better-auth/adapters/drizzle";
+import { username } from "better-auth/plugins"
 
 export const BETTER_AUTH_CONFIG = {
     database: drizzleAdapter(db,{
@@ -17,5 +18,8 @@ export const BETTER_AUTH_CONFIG = {
          * media location
          * https://better-auth.com/docs/installation
          */
-    }
+    },
+    plugins: [
+        username()
+    ]
 }
