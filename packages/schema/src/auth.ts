@@ -4,6 +4,7 @@ import { db } from "./index.ts";
 import { drizzleAdapter } from "better-auth/adapters/drizzle";
 import { username } from "better-auth/plugins";
 import { betterAuth } from "better-auth";
+import { twoFactor } from "better-auth/plugins/two-factor";
 
 export const auth = betterAuth({
   database: drizzleAdapter(db, {
@@ -22,5 +23,6 @@ export const auth = betterAuth({
   },
   plugins: [
     username(),
+    twoFactor(),
   ],
 });
