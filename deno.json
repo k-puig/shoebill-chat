@@ -1,12 +1,10 @@
 {
-  "name": "@shoebill/shoebill-chat",
   "workspace": [
     "apps/api-gateway",
     "apps/sockets",
     "apps/web",
     "services/chat",
-    "packages/drizzle",
-    "packages/auth"
+    "packages/schema"
   ],
   "lint": {
     "rules": {

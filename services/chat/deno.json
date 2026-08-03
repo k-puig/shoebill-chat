@@ -10,5 +10,8 @@
     "@std/assert": "jsr:@std/assert@1",
     "@lib/": "./src/lib/",
     "@service/": "./src/service/"
+  },
+  "exports": {
+    ".": "./src/main.ts"
   }
 }
