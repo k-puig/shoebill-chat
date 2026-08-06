@@ -1,12 +1,10 @@
 {
-  "name": "@shoebill/shoebill-chat",
   "workspace": [
     "apps/api-gateway",
-    "apps/chat",
     "apps/sockets",
     "apps/web",
-    "packages/drizzle",
-    "services/auth"
+    "services/chat",
+    "packages/schema"
   ],
   "lint": {
     "rules": {
@@ -21,5 +19,8 @@
         "require-await"
       ]
     }
+  },
+  "fmt": {
+    "exclude": [".zed/", ".direnv/"]
   }
 }

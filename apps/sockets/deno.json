@@ -6,5 +6,8 @@
   "imports": {
     "@std/assert": "jsr:@std/assert@1",
     "socket.io": "npm:socket.io@^4.8.3"
+  },
+  "exports": {
+    ".": "./src/main.ts"
   }
 }
