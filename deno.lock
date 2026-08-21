@@ -21,6 +21,7 @@
     "npm:react@^19.2.7": "19.2.8",
     "npm:socket.io@^4.8.3": "4.8.3",
     "npm:tailwindcss@^4.3.3": "4.3.3",
+    "npm:vite@*": "8.1.5",
     "npm:vite@^8.1.4": "8.1.5"
   },
   "jsr": {
