@@ -1,5 +1,5 @@
 import { MessageService } from "@service/chat/message-service.ts";
-import { FetchUserService } from "@service/users/fetch-user-service.ts";
+import { UserService as UserService } from "@service/users/user-service.ts";
 import { FetchUserResponse } from "@service/users/rest-dto/responses/fetch-user-response.ts";
 import { SuccessFailureMessageDto } from "@lib/generic-dto/response/success-message-response.ts";
 import { FetchMessageResponseDto } from "@service/chat/rest-dto/response/message-response.ts";
@@ -8,15 +8,15 @@ import { UpdateMessageRequestDto } from "@service/chat/rest-dto/request/update-m
 
 //encapulsation layer
 export class MainServiceAdapter {
-  private readonly fetchUserService = new FetchUserService();
+  private readonly userService = new UserService();
   private readonly messageService = new MessageService();
 
   async fetchUser(userId: string): Promise<FetchUserResponse> {
-    return await this.fetchUserService.fetchUser(userId);
+    return await this.userService.fetchUser(userId);
   }
 
   async fetchUsers(serverId: string): Promise<FetchUserResponse[]> {
-    return await this.fetchUserService.fetchUsers(serverId);
+    return await this.userService.fetchUsers(serverId);
   }
 
   async sendMessage(

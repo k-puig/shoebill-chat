@@ -9,7 +9,7 @@ services:
   chat:
     build:
       context: .
-      dockerfile: apps/chat/Dockerfile
+      dockerfile: services/chat/Dockerfile
     depends_on:
       - api-gateway
     ports:
