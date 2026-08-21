@@ -43,7 +43,6 @@
   },
   "language_servers": [
     "deno",
-    "eslint",
     "nil",
     "nixd",
     "json-language-server",
