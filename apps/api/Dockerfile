@@ -4,9 +4,9 @@ RUN echo "experimental-features = nix-command flakes" >> /etc/nix/nix.conf
 
 WORKDIR /shoebill
 COPY flake.nix flake.lock ./
-COPY apps/api-gateway ./apps/api-gateway
+COPY apps/api ./apps/api
 
-WORKDIR /shoebill/apps/api-gateway
+WORKDIR /shoebill/apps/api
 RUN nix develop .#prod -c deno compile \
     --allow-net \
     --allow-env \
@@ -15,6 +15,6 @@ RUN nix develop .#prod -c deno compile \
 
 FROM debian:trixie-slim
 
-COPY --from=builder /shoebill/apps/api-gateway/shoebill-api /usr/local/bin/shoebill-api
+COPY --from=builder /shoebill/apps/api/shoebill-api /usr/local/bin/shoebill-api
 
 CMD ["/usr/local/bin/shoebill-api"]

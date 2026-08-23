@@ -1,5 +1,5 @@
 {
-  "name": "@shoebill/api-gateway",
+  "name": "@shoebill/api",
   "tasks": {
     "dev": "deno run --watch src/main.ts"
   },

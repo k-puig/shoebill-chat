@@ -1,5 +1,6 @@
 import { Hono } from "hono";
 import { logger } from "hono/logger";
+import { auth } from "@shoebill/schema/auth";
 import { MainServiceAdapter } from "./main-service-adapter.ts";
 import { SendMessageRequestDto } from "@service/chat/rest-dto/request/send-message-request-dto.ts";
 import { UpdateMessageRequestDto } from "@service/chat/rest-dto/request/update-message-request-dto.ts";
@@ -7,6 +8,8 @@ import { UpdateMessageRequestDto } from "@service/chat/rest-dto/request/update-m
 const app = new Hono().basePath("/api/v1");
 const serviceAdapter = new MainServiceAdapter();
 app.use(logger());
+
+app.use("/auth", (c) => auth.handler(c.req.raw));
 
 app.get("/", (c) => c.text("Hello world"));
 app.get("/user/:id", async (c) => {

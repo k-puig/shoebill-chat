@@ -1,6 +1,6 @@
 {
   "workspace": [
-    "apps/api-gateway",
+    "apps/api",
     "apps/sockets",
     "apps/web",
     "services/chat",

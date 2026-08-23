@@ -2263,7 +2263,7 @@
   },
   "workspace": {
     "members": {
-      "apps/api-gateway": {
+      "apps/api": {
         "dependencies": ["jsr:@hono/hono@^4.12.28", "jsr:@std/assert@1"]
       },
       "apps/sockets": {
