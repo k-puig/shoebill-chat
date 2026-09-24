@@ -19,7 +19,6 @@
     "@types/react": "npm:@types/react@^19.2.17",
     "@types/react-dom": "npm:@types/react-dom@^19.2.3",
     "@vitejs/plugin-react": "npm:@vitejs/plugin-react@^6.0.3",
-    "better-auth": "npm:better-auth@^1.7.1",
     "react": "npm:react@^19.2.7",
     "react-dom": "npm:react-dom@^19.2.7",
     "tailwindcss": "npm:tailwindcss@^4.3.3",
