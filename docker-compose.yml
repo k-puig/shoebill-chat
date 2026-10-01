@@ -30,3 +30,6 @@ services:
       dockerfile: apps/web/Dockerfile
     ports:
       - "3003:80"
+
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.7.4
