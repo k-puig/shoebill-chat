@@ -2,31 +2,29 @@ import {
   createRootRoute,
   createRoute,
   createRouter,
-  RouterProvider,
 } from "@tanstack/react-router";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import {login}
+import { loginRoute } from "@pages/login/login-route.ts";
+import { HomePage } from "@pages/home/home-page.tsx";
 
 // https://tanstack.com/router/latest/docs/routing/code-based-routing
 // ^ if you're confused on how this works
+
+// TLDR: write routes within their own domain/page.
+//       import them here to be integrated with the
+//       tree. 
+//       easier to manage overall
 
 export const rootRoute = createRootRoute();
 
 const indexRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: "/",
+  component: HomePage
 });
-
 
 const routeTree = rootRoute.addChildren([
   indexRoute,
   loginRoute,
 ]);
-
-const queryClient = new QueryClient({
-  defaultOptions: {
-    queries: { staleTime: 30_000, retry: 1 },
-  },
-});
 
 export const router = createRouter({ routeTree });

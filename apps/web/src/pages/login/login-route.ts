@@ -1,6 +1,6 @@
 import { createRoute } from "@tanstack/react-router"
 import { rootRoute } from "@router"
-import { LoginPage } from "@login/login-page.tsx"
+import { LoginPage } from "@pages/login/login-page.tsx"
 
 export const loginRoute = createRoute({
   getParentRoute: () => rootRoute,

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { login } from "@login/login-api.ts";
+import { login } from "@pages/login/login-api.ts";
 
 export function LoginPage() {
   const [username, setUsername] = useState("");

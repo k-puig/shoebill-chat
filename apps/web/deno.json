@@ -24,8 +24,9 @@
     "react-dom": "npm:react-dom@^19.2.7",
     "tailwindcss": "npm:tailwindcss@^4.3.3",
     "vite": "npm:vite@^8.1.4",
-    "@login/": "./src/login/",
-    "@router": "./src/router.ts"
+    "@router": "./src/router.ts",
+    "@query": "./src/query.ts",
+    "@pages/": "./src/pages/"
   },
   "exports": {
     ".": "./src/main.tsx"
