@@ -1,13 +1,16 @@
-import { SectionOne } from "@pages/home/components/sectionOne.tsx"
+import { DescriptionSection } from "@pages/home/components/description-section.tsx"
+import { JoinSection } from "@pages/home/components/join-section.tsx"
+import "@pages/home/style/home-page.css"
 
 export function HomePage() {
   return (
     <>
-      <h1>Shoebiller</h1>
       <div id="hero-page">
-        <h2>Speak. Share. Socialize</h2>
+        <h1>Shoebiller</h1>
+        <h2>Speak. Share. Socialize`</h2>
       </div>
-      <SectionOne />
+      <DescriptionSection />
+      <JoinSection /> 
     </>
   )
 }
