@@ -1,8 +1,14 @@
 #join-section-home-page {
+    min-height: 100dvh;
     background-color: #693e00;
     color: white;
-    padding: 40px;
     font-family: Arial;
     font-size: 40px;
     text-align: center;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    display: flex;
+    padding: 2rem;
+    box-sizing: border-box;
 }

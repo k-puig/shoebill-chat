@@ -26,7 +26,8 @@
     "vite": "npm:vite@^8.1.4",
     "@router": "./src/router.ts",
     "@query": "./src/query.ts",
-    "@pages/": "./src/pages/"
+    "@pages/": "./src/pages/",
+    "@global/": "./src/global/"
   },
   "exports": {
     ".": "./src/main.tsx"
