@@ -1,10 +1,7 @@
 import { useState } from "react";
+import { login } from "@pages/login/login-api.ts";
 
-async function sendData(username: string, password: string) {
-  console.log(username, password);
-}
-
-function App() {
+export function LoginPage() {
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
 
@@ -27,7 +24,7 @@ function App() {
           />
         </div>
         <div>
-          <button onClick={() => sendData(username, password)}>Submit</button>
+          <button onClick={() => login(username, password)}>Submit</button>
         </div>
         <div className="h-screen" />
         <div>
@@ -39,5 +36,3 @@ function App() {
     </>
   );
 }
-
-export default App;

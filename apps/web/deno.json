@@ -15,6 +15,7 @@
   "imports": {
     "@deno/vite-plugin": "npm:@deno/vite-plugin@^2.0.2",
     "@tailwindcss/vite": "npm:@tailwindcss/vite@^4.3.3",
+    "@tanstack/react-query": "npm:@tanstack/react-query@^5.104.0",
     "@tanstack/react-router": "npm:@tanstack/react-router@^1.170.31",
     "@types/react": "npm:@types/react@^19.2.17",
     "@types/react-dom": "npm:@types/react-dom@^19.2.3",
@@ -22,7 +23,11 @@
     "react": "npm:react@^19.2.7",
     "react-dom": "npm:react-dom@^19.2.7",
     "tailwindcss": "npm:tailwindcss@^4.3.3",
-    "vite": "npm:vite@^8.1.4"
+    "vite": "npm:vite@^8.1.4",
+    "@router": "./src/router.ts",
+    "@query": "./src/query.ts",
+    "@pages/": "./src/pages/",
+    "@global/": "./src/global/"
   },
   "exports": {
     ".": "./src/main.tsx"
