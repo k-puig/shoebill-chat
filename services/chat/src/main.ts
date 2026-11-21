@@ -1,15 +1,15 @@
+import { SendMessageRequestDto } from "@service/chat/rest-dto/request/send-message-request-dto.ts";
+import { UpdateMessageRequestDto } from "@service/chat/rest-dto/request/update-message-request-dto.ts";
 import { Hono } from "hono";
 import { logger } from "hono/logger";
 import { MainServiceAdapter } from "./main-service-adapter.ts";
-import { SendMessageRequestDto } from "@service/chat/rest-dto/request/send-message-request-dto.ts";
-import { UpdateMessageRequestDto } from "@service/chat/rest-dto/request/update-message-request-dto.ts";
 
-const app = new Hono();
+const app = new Hono().basePath("/api/v1");
 const serviceAdapter = new MainServiceAdapter();
 app.use(logger());
 
 app.get("/", (c) => c.text("Hello world"));
-app.get("/:id", async (c) => {
+app.get("/user/:id", async (c) => {
   const id = c.req.param("id");
   const user = await serviceAdapter.fetchUser(id);
   return c.json(user);

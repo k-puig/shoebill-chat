@@ -1,0 +1,14 @@
+#description-section-home-page {
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    box-sizing: border-box;
+    background-color: #75fac7;
+    color: white;
+    padding: 40px;
+    font-family: Arial;
+    font-size: 40px;
+    text-align: center;
+}

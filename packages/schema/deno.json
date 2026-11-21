@@ -1,14 +1,11 @@
 {
   "name": "@shoebill/schema",
   "tasks": {
-    "dev": "deno run --watch --allow-net src/main.ts",
-    "generate": "deno --allow-env --allow-sys --allow-read --allow-write auth generate --output src/db/schema/auth-schema.ts"
+    "dev": "deno run --watch --allow-net src/main.ts"
   },
   "imports": {
     "@std/assert": "jsr:@std/assert@1",
     "@types/pg": "npm:@types/pg@^8.20.0",
-    "auth": "npm:auth@^1.6.25",
-    "better-auth": "npm:better-auth@^1.6.25",
     "drizzle-kit": "npm:drizzle-kit@^0.31.10",
     "drizzle-orm": "npm:drizzle-orm@^0.45.2",
     "pg": "npm:pg@^8.22.0"

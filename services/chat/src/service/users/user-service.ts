@@ -1,6 +1,6 @@
 import { FetchUserResponse } from "@service/users/rest-dto/responses/fetch-user-response.ts";
 
-export class FetchUserService {
+export class UserService {
   async fetchUser(userId: string): Promise<FetchUserResponse> {
     //TODO: needs more business logic like DB and shit
     console.log(`TODO: NEEDS TO USE THE GIVEN USERID ${userId}`);

@@ -1,6 +1,6 @@
 {
   "workspace": [
-    "apps/api-gateway",
+    "apps/api",
     "apps/sockets",
     "apps/web",
     "services/chat",
@@ -9,18 +9,20 @@
   "lint": {
     "rules": {
       "tags": ["recommended"],
-      "include": [
-        "no-debugger",
-        "indent-style"
-      ],
-      "exclude": [
-        "no-explicit-any",
-        "jsx-button-has-type",
-        "require-await"
-      ]
+      "include": ["no-debugger", "indent-style"],
+      "exclude": ["no-explicit-any", "jsx-button-has-type", "require-await"]
     }
   },
   "fmt": {
     "exclude": [".zed/", ".direnv/"]
-  }
+  },
+  "nodeModulesDir": "auto",
+  "allowScripts": [
+    "npm:@prisma/client@5.22.0",
+    "npm:better-sqlite3@12.11.1",
+    "npm:esbuild@0.18.20",
+    "npm:esbuild@0.25.12",
+    "npm:esbuild@0.28.1",
+    "npm:fsevents@2.3.3"
+  ]
 }
