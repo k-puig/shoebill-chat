@@ -22,7 +22,6 @@
             buildInputs = with pkgs; [
               deno
               valkey
-              apacheKafka
 
               nil
               nixd
