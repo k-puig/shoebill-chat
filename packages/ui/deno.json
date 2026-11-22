@@ -1,0 +1,25 @@
+{
+  "name": "@shoebill/ui",
+  "compilerOptions": {
+    "lib": ["ES2023", "DOM"],
+    "jsx": "react-jsx",
+    "jsxImportSource": "react",
+    "jsxImportSourceTypes": "@types/react"
+  },
+  "imports": {
+    "@tanstack/react-query": "npm:@tanstack/react-query@^5.108.2",
+    "@tanstack/react-router": "npm:@tanstack/react-router@^1.170.46",
+    "@types/react": "npm:@types/react@^19.3.0",
+    "@types/react-dom": "npm:@types/react-dom@^19.3.0",
+    "react": "npm:react@^19.3.1",
+    "react-dom": "npm:react-dom@^19.3.1",
+    "tailwindcss": "npm:tailwindcss@^4.3.5",
+    "@router": "./src/router.ts",
+    "@query": "./src/query.ts",
+    "@pages/": "./src/pages/",
+    "@global/": "./src/global/"
+  },
+  "exports": {
+    ".": "./src/app.tsx"
+  }
+}

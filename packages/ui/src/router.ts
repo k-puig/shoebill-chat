@@ -11,7 +11,7 @@ import { HomePage } from "@pages/home/home-page.tsx";
 
 // TLDR: write routes within their own domain/page.
 //       import them here to be integrated with the
-//       tree. 
+//       tree.
 //       easier to manage overall
 
 export const rootRoute = createRootRoute();
@@ -19,7 +19,7 @@ export const rootRoute = createRootRoute();
 const indexRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: "/",
-  component: HomePage
+  component: HomePage,
 });
 
 const routeTree = rootRoute.addChildren([
