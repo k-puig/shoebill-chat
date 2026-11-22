@@ -13,7 +13,6 @@ services:
       - "443:443"
     depends_on:
       - api
-      - keycloak
 
   api:
     build:
@@ -23,7 +22,6 @@ services:
       - chat
       - sockets
       - web
-      - keycloak
 
   chat:
     build:
@@ -51,27 +49,6 @@ services:
       timeout: 5s
       retries: 3
 
-  keycloak:
-    image: quay.io/keycloak/keycloak:26.8
-    ports:
-      - "8080:8080"
-    environment:
-      KC_BOOTSTRAP_ADMIN_USERNAME: admin
-      KC_BOOTSTRAP_ADMIN_PASSWORD: ${KC_ADMIN_PASSWORD}
-    command:
-      - start
-      - --hostname
-      - https://auth.shoebill.localhost
-      - --hostname-admin
-      - http://127.0.0.1:8080
-      - --proxy-headers
-      - xforwarded
-      - --http-enabled=true
-      - --verbose
-#      - --import-realm
-    volumes:
-      - ./keycloak/realm.json:/opt/keycloak/data/import/realm.json
-
   shoebill-db:
     image: postgres:18-alpine
     healthcheck:
@@ -83,25 +60,6 @@ services:
     environment:
       - POSTGRES_USER=shoebill
       - POSTGRES_DB=shoebill
-      - POSTGRES_PASSWORD=${SHOEBILL_DB_PASSWORD}
+      - POSTGRES_PASSWORD=shoebill
     volumes:
-      - pgsb:/var/lib/postgresql
-
-  keycloak-db:
-    image: postgres:18-alpine
-    healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
-      interval: 10s
-      retries: 5
-      start_period: 30s
-      timeout: 10s
-    environment:
-      - POSTGRES_USER=keycloak
-      - POSTGRES_DB=keycloak
-      - POSTGRES_PASSWORD=${KC_DB_PASSWORD}
-    volumes:
-      - pgkc:/var/lib/postgresql
-
-volumes:
-  pgkc:
-  pgsb:
+      - ./data/psql-shoebill:/var/lib/postgresql
