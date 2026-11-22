@@ -3,7 +3,7 @@
     "apps/api",
     "apps/sockets",
     "apps/web",
-    "services/chat",
+    "apps/chat",
     "packages/schema"
   ],
   "lint": {

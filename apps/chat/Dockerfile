@@ -8,9 +8,9 @@ WORKDIR /shoebill
 COPY flake.nix flake.lock ./
 RUN nix develop .#prod -c true
 
-COPY services/chat ./services/chat
+COPY apps/chat ./apps/chat
 
-WORKDIR /shoebill/services/chat
+WORKDIR /shoebill/apps/chat
 RUN --mount=type=cache,id=shoebill-chat-deno,target=/root/.cache/deno \
     nix develop .#prod -c deno compile \
     --allow-net \
@@ -20,6 +20,6 @@ RUN --mount=type=cache,id=shoebill-chat-deno,target=/root/.cache/deno \
 
 FROM debian:trixie-slim
 
-COPY --from=builder /shoebill/services/chat/shoebill-chat /usr/local/bin/shoebill-chat
+COPY --from=builder /shoebill/apps/chat/shoebill-chat /usr/local/bin/shoebill-chat
 
 CMD ["/usr/local/bin/shoebill-chat"]

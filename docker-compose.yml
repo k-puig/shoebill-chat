@@ -26,7 +26,7 @@ services:
   chat:
     build:
       context: .
-      dockerfile: services/chat/Dockerfile
+      dockerfile: apps/chat/Dockerfile
     depends_on:
       - shoebill-db
 
