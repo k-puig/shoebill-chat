@@ -10,12 +10,8 @@ directories:
 
 ### `./apps` - Applications
 
-Public facing clients and APIs.
+Deployable applications such as microservices and webapps.
 
 ### `./packages` - Shared Code
 
 Shared code.
-
-### `./services` - Internal Services
-
-Backend services that are not meant to be publicly-accessible.
