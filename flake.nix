@@ -49,6 +49,7 @@
             buildInputs = [
               pkgs.deno
               pkgs.valkey
+              pkgs.postgresql
 
               pkgs.nil
               pkgs.nixd

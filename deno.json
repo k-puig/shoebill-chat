@@ -1,6 +1,5 @@
 {
   "workspace": [
-    "apps/api",
     "apps/sockets",
     "apps/web",
     "apps/desktop",

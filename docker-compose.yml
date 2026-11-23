@@ -10,33 +10,43 @@ services:
       - "80:80"
       - "443:443"
     depends_on:
-      - api
-
-  api:
-    build:
-      context: .
-      dockerfile: apps/api/Dockerfile
-    depends_on:
       - chat
-      - sockets
       - web
+      - sockets
+    networks:
+      - frontend
 
   chat:
     build:
       context: .
       dockerfile: apps/chat/Dockerfile
+    environment:
+      - DATABASE_URL=${DATABASE_URL}
     depends_on:
-      - shoebill-db
+      shoebill-db:
+        condition: service_healthy
+      valkey:
+        condition: service_started
+    networks:
+      - frontend
+      - backend
 
   sockets:
     build:
       context: .
       dockerfile: apps/sockets/Dockerfile
+    depends_on:
+      - valkey
+    networks:
+      - frontend
+      - backend
 
   web:
     build:
       context: .
       dockerfile: apps/web/Dockerfile
+    networks:
+      - frontend
 
   valkey:
     image: "valkey/valkey:latest"
@@ -46,12 +56,13 @@ services:
       interval: 10s
       timeout: 5s
       retries: 3
+    networks:
+      - backend
 
   shoebill-db:
     image: postgres:18-alpine
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
-      interval: 10s
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U \"$${POSTGRES_USER}\" -d \"$${POSTGRES_DB}\""]
       retries: 5
       start_period: 30s
       timeout: 10s
@@ -61,3 +72,12 @@ services:
       - POSTGRES_PASSWORD=shoebill
     volumes:
       - ./data/psql-shoebill:/var/lib/postgresql
+    ports:
+      - 5432:5432
+    networks:
+      - backend
+
+networks:
+  frontend:
+  backend:
+    internal: true

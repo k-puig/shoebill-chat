@@ -3,9 +3,8 @@
 ## Using Docker
 
 1. Navigate to root of project folder
-2. Run Docker compose 
+2. Run Docker compose
 3. ggez
-
 
 # SUGGESTIONS WHEN DEVELOPING THIS APP
 
