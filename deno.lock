@@ -6,7 +6,8 @@
     "jsr:@std/internal@^1.0.12": "1.0.14",
     "npm:@deno/vite-plugin@^2.0.2": "2.0.3_vite@8.3.0",
     "npm:@tailwindcss/vite@^4.3.3": "4.3.3_vite@8.3.0",
-    "npm:@tanstack/react-router@^1.170.31": "1.170.39_react@19.3.0_react-dom@19.3.0__react@19.3.0",
+    "npm:@tanstack/react-query@^5.104.0": "5.104.0_react@19.3.0",
+    "npm:@tanstack/react-router@^1.170.31": "1.170.39_react@19.3.0_react-dom@19.3.0",
     "npm:@types/pg@^8.20.0": "8.23.1",
     "npm:@types/react-dom@^19.2.3": "19.3.0_@types+react@19.3.0",
     "npm:@types/react@^19.2.17": "19.3.0",
@@ -673,7 +674,17 @@
     "@tanstack/history@1.162.4": {
       "integrity": "sha512-utTS5L2OkeYUzXGohL1Z8sefu1GLNOJcxe8Hd6iIdc/Xo1K1nDB2JEp4iSFhvYh33xKC9V91TxrS8qfrpoKobQ=="
     },
-    "@tanstack/react-router@1.170.39_react@19.3.0_react-dom@19.3.0__react@19.3.0": {
+    "@tanstack/query-core@5.104.0": {
+      "integrity": "sha512-JrC2r/JQlXt7khBSdUpsgxNvybzOg+aITa+ARRMlP2AFo93Y8vIqz077rp+e61mJetSZ0T6AJbwW1JHer1vrPQ=="
+    },
+    "@tanstack/react-query@5.104.0_react@19.3.0": {
+      "integrity": "sha512-e1TZmDCQnWIfiDVryIHeA6Idj+Lfx1hORLOhXS/l5wcgvtVD4yYqbTDl378sGQKIi2cSgb0TEMC9cKK8GGoJEw==",
+      "dependencies": [
+        "@tanstack/query-core",
+        "react"
+      ]
+    },
+    "@tanstack/react-router@1.170.39_react@19.3.0_react-dom@19.3.0": {
       "integrity": "sha512-wLZi/hXW/kTeLlMIvI2VB8Oj38GLz8YkHmTM14lLScAzx79UZEwBHWMj6JZw/imuyuhrcmbe8KTFsFBHzJUftg==",
       "dependencies": [
         "@tanstack/history",
@@ -684,7 +695,7 @@
         "react-dom"
       ]
     },
-    "@tanstack/react-store@0.11.1_react@19.3.0_react-dom@19.3.0__react@19.3.0": {
+    "@tanstack/react-store@0.11.1_react@19.3.0_react-dom@19.3.0": {
       "integrity": "sha512-HaIGKI3YLmjBYIvy5DFDY23oNaYZIsTZfngey07Uh5iLVJgM3bIGCnZeOFOqzjFld9JHWcaHJnasD/bKoGKwJQ==",
       "dependencies": [
         "@tanstack/store",
@@ -1376,6 +1387,7 @@
         "dependencies": [
           "npm:@deno/vite-plugin@^2.0.2",
           "npm:@tailwindcss/vite@^4.3.3",
+          "npm:@tanstack/react-query@^5.104.0",
           "npm:@tanstack/react-router@^1.170.31",
           "npm:@types/react-dom@^19.2.3",
           "npm:@types/react@^19.2.17",
