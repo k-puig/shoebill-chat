@@ -1,19 +1,29 @@
-# Vite + Deno + React + TypeScript
+# bun-react-tailwind-template
 
-## Running
-
-You need to have Deno v2.0.0 or later installed to run this repo.
-
-Start a dev server:
+To install dependencies:
 
 ```bash
-$ deno task dev
+bun install
 ```
 
-## Deploy
-
-Build production assets:
+To start a development server:
 
 ```bash
-$ deno task build
+bun dev
 ```
+
+To run for production:
+
+```bash
+bun start
+```
+
+To type check:
+
+```bash
+bun check
+```
+
+Run `bun fmt` to format the code.
+
+This project was created using `bun init` in bun v1.4.4. [Bun](https://bun.com) is a fast all-in-one JavaScript runtime.

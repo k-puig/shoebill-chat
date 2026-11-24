@@ -1,0 +1,6 @@
+services:
+  data-cleanup:
+    image: alpine:latest
+    volumes:
+      - ./data:/data
+    command: sh -c "find /data -mindepth 1 -delete"

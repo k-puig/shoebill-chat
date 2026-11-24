@@ -1,6 +1,6 @@
 FROM nixos/nix:latest AS builder
 
-ENV DENO_DIR=/root/.cache/deno
+ENV BUN_INSTALL_CACHE_DIR=/root/.cache/bun
 
 RUN echo "experimental-features = nix-command flakes" >> /etc/nix/nix.conf
 
@@ -8,18 +8,20 @@ WORKDIR /shoebill
 COPY flake.nix flake.lock ./
 RUN nix develop .#prod -c true
 
-COPY apps/sockets ./apps/sockets
+COPY . .
+
+RUN --mount=type=cache,id=shoebill-bun-cache,target=/root/.cache/bun \
+    nix develop .#prod -c bun install --frozen-lockfile
 
 WORKDIR /shoebill/apps/sockets
-RUN --mount=type=cache,id=shoebill-sockets-deno,target=/root/.cache/deno \
-    nix develop .#prod -c deno compile \
-    --allow-net \
-    --allow-env \
-    --output shoebill-sockets \
-    src/main.ts
+RUN nix develop .#prod -c bun build src/main.ts \
+    --target=bun \
+    --outfile=dist/main.js
 
-FROM debian:trixie-slim
+FROM oven/bun:1.4.4-slim
 
-COPY --from=builder /shoebill/apps/sockets/shoebill-sockets /usr/local/bin/shoebill-sockets
+WORKDIR /app
 
-CMD ["/usr/local/bin/shoebill-sockets"]
+COPY --from=builder /shoebill/apps/sockets/dist/main.js ./main.js
+
+CMD ["bun", "run", "./main.js"]

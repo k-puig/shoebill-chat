@@ -19,19 +19,19 @@
         # Dev shells
         devShells = {
           default = pkgs.mkShell {
-            buildInputs = with pkgs; [
-              deno
-              valkey
-              apacheKafka
+            buildInputs = [
+              pkgs.bun
+              pkgs.valkey
+              pkgs.postgresql
 
-              nil
-              nixd
-              nginx-language-server
+              pkgs.nil
+              pkgs.nixd
+              pkgs.nginx-language-server
             ];
           };
 
           prod = pkgs.mkShell {
-            buildInputs = with pkgs; [ deno ];
+            buildInputs = with pkgs; [ bun ];
           };
         };
       }
