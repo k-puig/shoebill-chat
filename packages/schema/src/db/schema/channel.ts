@@ -1,4 +1,5 @@
 import { bigint, pgEnum, pgTable, varchar } from "drizzle-orm/pg-core";
+
 import { guildsTable } from "./guild.ts";
 
 export const channelTypesEnum = pgEnum("channel_type", ["voice", "text"]);

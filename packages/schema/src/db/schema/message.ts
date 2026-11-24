@@ -1,7 +1,8 @@
 import { bigint, pgTable, varchar } from "drizzle-orm/pg-core";
+import { AnyPgColumn } from "drizzle-orm/pg-core/columns";
+
 import { channelsTable } from "./channel.ts";
 import { userProfilesTable } from "./user-profile.ts";
-import { AnyPgColumn } from "drizzle-orm/pg-core/columns";
 
 export const messagesTable = pgTable("message", {
   id: bigint({ mode: "number" }).primaryKey().generatedAlwaysAsIdentity(),

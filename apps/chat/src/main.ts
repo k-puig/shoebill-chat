@@ -1,9 +1,10 @@
-import type { SendMessageRequestDto } from "./service/chat/rest-dto/request/send-message-request-dto.ts";
-import type { UpdateMessageRequestDto } from "./service/chat/rest-dto/request/update-message-request-dto.ts";
 import { db, migrate, userProfilesTable } from "@shoebill/schema";
 import { Hono } from "hono";
 import { logger } from "hono/logger";
+
 import { MainServiceAdapter } from "./main-service-adapter.ts";
+import type { SendMessageRequestDto } from "./service/chat/rest-dto/request/send-message-request-dto.ts";
+import type { UpdateMessageRequestDto } from "./service/chat/rest-dto/request/update-message-request-dto.ts";
 
 await migrate(db, { migrationsFolder: "./drizzle" });
 
@@ -20,7 +21,7 @@ app.get("/", async (c) => {
     return c.json(profile, 201);
   }
 
-  return c.text("Hello world");
+  return c.json({ text: "Hello world" });
 });
 app.get("/user/:id", async (c) => {
   const id = c.req.param("id");
