@@ -3,7 +3,7 @@ import { MessageService } from "./message-service";
 import type { SendMessageRequestDto } from "./rest-dto/request/send-message-request-dto";
 import type { UpdateMessageRequestDto } from "./rest-dto/request/update-message-request-dto";
 
-const messageRouter = new Hono().basePath("");
+const messageRouter = new Hono().basePath("/");
 const messageService = new MessageService();
 
 messageRouter.get("/message/:id", async (c) => {
