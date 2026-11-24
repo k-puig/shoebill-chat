@@ -3,7 +3,8 @@
     "paths": {
       "@pages/*": ["./apps/web/src/pages/*"],
       "@global/*": ["./apps/web/src/global/*"],
-      "@router": ["./apps/web/src/root-route.ts"]
+      "@router": ["./apps/web/src/router.ts"],
+      "@query": ["./apps/web/src/query.ts"]
     },
     // Environment setup & latest features
     "lib": ["ESNext", "DOM", "DOM.Iterable"],

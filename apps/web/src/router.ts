@@ -1,20 +1,30 @@
-import { createRoute, createRouter } from "@tanstack/react-router";
-import { rootRoute } from "./root-route";
-import { HomePage } from "@pages/home/home-page.tsx";
+import {
+  createRootRoute,
+  createRoute,
+  createRouter,
+} from "@tanstack/react-router";
 import { loginRoute } from "@pages/login/login-route.ts";
+import { HomePage } from "@pages/home/home-page.tsx";
 
-const homeRoute = createRoute({
+// https://tanstack.com/router/latest/docs/routing/code-based-routing
+// ^ if you're confused on how this works
+
+// TLDR: write routes within their own domain/page.
+//       import them here to be integrated with the
+//       tree. 
+//       easier to manage overall
+
+export const rootRoute = createRootRoute();
+
+const indexRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: "/",
-  component: HomePage,
+  component: HomePage
 });
 
-const routeTree = rootRoute.addChildren([homeRoute, loginRoute]);
+const routeTree = rootRoute.addChildren([
+  indexRoute,
+  loginRoute,
+]);
 
 export const router = createRouter({ routeTree });
-
-declare module "@tanstack/react-router" {
-  interface Register {
-    router: typeof router;
-  }
-}
