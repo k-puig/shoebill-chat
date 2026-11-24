@@ -1,0 +1,19 @@
+{
+  "name": "@shoebill/chat",
+  "module": "index.ts",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "typecheck": "bun check"
+  },
+  "devDependencies": {
+    "@types/bun": "latest"
+  },
+  "peerDependencies": {
+    "typescript": "^7"
+  },
+  "dependencies": {
+    "@shoebill/schema": "workspace:*",
+    "hono": "^4.13.21"
+  }
+}

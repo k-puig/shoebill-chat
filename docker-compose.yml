@@ -1,35 +1,87 @@
 services:
-  api:
-    build:
-      context: .
-      dockerfile: apps/api/Dockerfile
+  nginx:
+    image: nginx:alpine
+    volumes:
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./nginx/shoebill.localhost.crt:/etc/nginx/ssl/shoebill.localhost.crt:ro
+      - ./nginx/shoebill.localhost.key:/etc/nginx/ssl/shoebill.localhost.key:ro
+    command: [nginx-debug, "-g", "daemon off;"]
+    ports:
+      - "80:80"
+      - "443:443"
     depends_on:
       - chat
-      - sockets
       - web
-    ports:
-      - "3000:3000"
+      - sockets
+    networks:
+      - frontend
 
   chat:
     build:
       context: .
-      dockerfile: services/chat/Dockerfile
-    ports:
-      - "3001:3000"
+      dockerfile: apps/chat/Dockerfile
+    environment:
+      - DATABASE_URL=${DATABASE_URL}
+    depends_on:
+      shoebill-db:
+        condition: service_healthy
+      valkey:
+        condition: service_started
+    networks:
+      - frontend
+      - backend
 
   sockets:
     build:
       context: .
       dockerfile: apps/sockets/Dockerfile
-    ports:
-      - "3002:3000"
+    depends_on:
+      - valkey
+    networks:
+      - frontend
+      - backend
 
   web:
     build:
       context: .
       dockerfile: apps/web/Dockerfile
-    ports:
-      - "3003:80"
+    networks:
+      - frontend
 
-  keycloak:
-    image: quay.io/keycloak/keycloak:26.7.4
+  valkey:
+    image: "valkey/valkey:latest"
+    command: valkey-server --port 6379 --requirepass ${VALKEY_PASSWORD}
+    healthcheck:
+      test: ["CMD", "valkey-cli", "-a", "${VALKEY_PASSWORD}", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+    networks:
+      - backend
+
+  shoebill-db:
+    image: postgres:18-alpine
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          'pg_isready -h 127.0.0.1 -U "$${POSTGRES_USER}" -d "$${POSTGRES_DB}"',
+        ]
+      retries: 5
+      start_period: 30s
+      timeout: 10s
+    environment:
+      - POSTGRES_USER=shoebill
+      - POSTGRES_DB=shoebill
+      - POSTGRES_PASSWORD=shoebill
+    volumes:
+      - ./data/psql-shoebill:/var/lib/postgresql
+    ports:
+      - 5432:5432
+    networks:
+      - backend
+
+networks:
+  frontend:
+  backend:
+    internal: true

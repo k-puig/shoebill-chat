@@ -1,5 +1,8 @@
 .DS_Store
 .direnv/
 .env
-result
 node_modules/
+.vite/
+*.crt
+*.key
+data/

@@ -1,0 +1,8 @@
+.DS_Store
+.direnv/
+.env
+**/node_modules/
+*.crt
+*.key
+data/
+.zed/
