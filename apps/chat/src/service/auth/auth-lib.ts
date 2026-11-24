@@ -1,14 +1,9 @@
-import * as argon2 from "argon2";
-
 async function hash(password: string): Promise<string> {
-  return argon2.hash(password);
+  return Bun.password.hash(password);
 }
 
-async function verify(
-  digest: string,
-  password: string,
-): Promise<boolean> {
-  return argon2.verify(digest, password);
+async function verify(digest: string, password: string): Promise<boolean> {
+  return Bun.password.verify(password, digest);
 }
 
 export { hash, verify };

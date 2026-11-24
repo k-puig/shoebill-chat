@@ -1,7 +1,7 @@
-import { SuccessFailureMessageDto } from "@lib/generic-dto/response/success-message-response.ts";
-import { SendMessageRequestDto } from "@service/chat/rest-dto/request/send-message-request-dto.ts";
-import { FetchMessageResponseDto } from "@service/chat/rest-dto/response/message-response.ts";
-import { UpdateMessageRequestDto } from "@service/chat/rest-dto/request/update-message-request-dto.ts";
+import type { SuccessFailureMessageDto } from "../../lib/generic-dto/response/success-message-response.ts";
+import type { SendMessageRequestDto } from "./rest-dto/request/send-message-request-dto.ts";
+import type { FetchMessageResponseDto } from "./rest-dto/response/message-response.ts";
+import type { UpdateMessageRequestDto } from "./rest-dto/request/update-message-request-dto.ts";
 
 //TODO: for now this mono service will be fine, but eventually i'd like to
 //      split this into it's own separate classes. Maybe flatten it one more

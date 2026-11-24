@@ -1,5 +1,5 @@
-import { SendMessageRequestDto } from "@service/chat/rest-dto/request/send-message-request-dto.ts";
-import { UpdateMessageRequestDto } from "@service/chat/rest-dto/request/update-message-request-dto.ts";
+import type { SendMessageRequestDto } from "./service/chat/rest-dto/request/send-message-request-dto.ts";
+import type { UpdateMessageRequestDto } from "./service/chat/rest-dto/request/update-message-request-dto.ts";
 import { db, migrate, userProfilesTable } from "@shoebill/schema";
 import { Hono } from "hono";
 import { logger } from "hono/logger";
@@ -13,7 +13,8 @@ app.use(logger());
 
 app.get("/", async (c) => {
   if (c.req.query("test-db") === "1") {
-    const [profile] = await db.insert(userProfilesTable)
+    const [profile] = await db
+      .insert(userProfilesTable)
       .values({ name: "DB connection test" })
       .returning({ id: userProfilesTable.id });
     return c.json(profile, 201);
@@ -53,8 +54,7 @@ app.patch("/message/:id", async (c) => {
   return c.json(response);
 });
 
-if (import.meta.main) {
-  Deno.serve({ port: 3000 }, app.fetch);
-}
-
-export default app;
+Bun.serve({
+  port: 3000,
+  fetch: app.fetch,
+});

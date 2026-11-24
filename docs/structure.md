@@ -5,7 +5,7 @@ this
 
 ## Monorepo Layout
 
-The repo follows a traditional Deno monorepo pattern with three top-level
+The repo follows a traditional Bun monorepo pattern with two top-level
 directories:
 
 ### `./apps` - Applications

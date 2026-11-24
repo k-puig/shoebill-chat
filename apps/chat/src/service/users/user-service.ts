@@ -1,4 +1,4 @@
-import { FetchUserResponse } from "@service/users/rest-dto/responses/fetch-user-response.ts";
+import type { FetchUserResponse } from "./rest-dto/responses/fetch-user-response.ts";
 
 export class UserService {
   async fetchUser(userId: string): Promise<FetchUserResponse> {

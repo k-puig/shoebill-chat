@@ -1,10 +1,10 @@
-import { MessageService } from "@service/chat/message-service.ts";
-import { UserService as UserService } from "@service/users/user-service.ts";
-import { FetchUserResponse } from "@service/users/rest-dto/responses/fetch-user-response.ts";
-import { SuccessFailureMessageDto } from "@lib/generic-dto/response/success-message-response.ts";
-import { FetchMessageResponseDto } from "@service/chat/rest-dto/response/message-response.ts";
-import { SendMessageRequestDto } from "@service/chat/rest-dto/request/send-message-request-dto.ts";
-import { UpdateMessageRequestDto } from "@service/chat/rest-dto/request/update-message-request-dto.ts";
+import { MessageService } from "./service/chat/message-service.ts";
+import { UserService as UserService } from "./service/users/user-service.ts";
+import type { FetchUserResponse } from "./service/users/rest-dto/responses/fetch-user-response.ts";
+import type { SuccessFailureMessageDto } from "./lib/generic-dto/response/success-message-response.ts";
+import type { FetchMessageResponseDto } from "./service/chat/rest-dto/response/message-response.ts";
+import type { SendMessageRequestDto } from "./service/chat/rest-dto/request/send-message-request-dto.ts";
+import type { UpdateMessageRequestDto } from "./service/chat/rest-dto/request/update-message-request-dto.ts";
 
 //encapulsation layer
 export class MainServiceAdapter {

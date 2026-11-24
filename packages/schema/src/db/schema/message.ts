@@ -6,8 +6,8 @@ import { AnyPgColumn } from "drizzle-orm/pg-core/columns";
 export const messagesTable = pgTable("message", {
   id: bigint({ mode: "number" }).primaryKey().generatedAlwaysAsIdentity(),
   contents: varchar({ length: 8000 }).notNull(),
-  replyId: bigint("reply_id", { mode: "number" }).references((): AnyPgColumn =>
-    messagesTable.id
+  replyId: bigint("reply_id", { mode: "number" }).references(
+    (): AnyPgColumn => messagesTable.id,
   ),
   channelId: bigint("channel_id", { mode: "number" }).references(
     () => channelsTable.id,
@@ -19,10 +19,10 @@ export const messagesTable = pgTable("message", {
 
 export const messageReactionsTable = pgTable("message_reaction", {
   emoji: varchar({ length: 64 }).notNull(),
-  messageId: bigint("message_id", { mode: "number" }).references(
-    () => messagesTable.id,
-  ).notNull(),
-  userProfileId: bigint("user_profile_id", { mode: "number" }).references(
-    () => userProfilesTable.id,
-  ).notNull(),
+  messageId: bigint("message_id", { mode: "number" })
+    .references(() => messagesTable.id)
+    .notNull(),
+  userProfileId: bigint("user_profile_id", { mode: "number" })
+    .references(() => userProfilesTable.id)
+    .notNull(),
 });

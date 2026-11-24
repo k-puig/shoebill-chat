@@ -1,6 +1,6 @@
 FROM nixos/nix:latest AS builder
 
-ENV DENO_DIR=/root/.cache/deno
+ENV BUN_INSTALL_CACHE_DIR=/root/.cache/bun
 
 RUN echo "experimental-features = nix-command flakes" >> /etc/nix/nix.conf
 
@@ -10,10 +10,12 @@ RUN nix develop .#prod -c true
 
 COPY . /shoebill
 
+RUN --mount=type=cache,id=shoebill-bun-cache,target=/root/.cache/bun \
+    nix develop .#prod -c bun install --frozen-lockfile
+
 WORKDIR /shoebill/apps/web
 
-RUN --mount=type=cache,id=shoebill-web-deno,target=/root/.cache/deno \
-    nix develop .#prod -c deno run build
+RUN nix develop .#prod -c bun run build
 
 FROM nginx:alpine
 
