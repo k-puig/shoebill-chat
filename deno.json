@@ -15,7 +15,8 @@
     }
   },
   "fmt": {
-    "include": ["apps/", "packages/"]
+    "include": ["apps/", "packages/"],
+    "exclude": ["packages/schema/drizzle"]
   },
   "nodeModulesDir": "auto",
   "jsrDepsInNodeModules": true,
