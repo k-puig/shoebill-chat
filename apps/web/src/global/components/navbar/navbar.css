@@ -1,0 +1,38 @@
+.navbar {
+    position: sticky;
+    top: 1rem;
+    z-index: 100;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    width: calc(100% - 2rem);
+    max-width: 1200px;
+    box-sizing: border-box;
+    margin: 1rem auto;
+    padding: 1rem;
+    border-radius: 1rem;
+    background-color: #f8fafc;
+    color: #102a43;
+    box-shadow: 0 8px 24px rgb(16 42 67 / 15%);
+}
+
+.navbar-left .logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #102a43;
+}
+
+.navbar-center .navbar-hotspots {
+    display: flex;
+    gap: 2rem;
+    margin: 1px;
+    padding: 0;
+    list-style-type: none;
+}
+
+.navbar-right {
+    display: flex;
+    align-items: center;
+}
