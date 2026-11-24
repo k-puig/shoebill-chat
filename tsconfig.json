@@ -1,7 +1,12 @@
 {
   "compilerOptions": {
+    "paths": {
+      "@pages/*": ["./apps/web/src/pages/*"],
+      "@global/*": ["./apps/web/src/global/*"],
+      "@router": ["./apps/web/src/root-route.ts"]
+    },
     // Environment setup & latest features
-    "lib": ["ESNext"],
+    "lib": ["ESNext", "DOM", "DOM.Iterable"],
     "target": "ESNext",
     "module": "Preserve",
     "moduleDetection": "force",
