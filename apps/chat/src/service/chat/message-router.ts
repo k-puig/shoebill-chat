@@ -6,13 +6,13 @@ import type { UpdateMessageRequestDto } from "./rest-dto/request/update-message-
 const messageRouter = new Hono().basePath("/");
 const messageService = new MessageService();
 
-messageRouter.get("/message/:id", async (c) => {
+messageRouter.get("/:id", async (c) => {
   const id = c.req.param("id");
   const message = await messageService.fetchMessage(id);
   return c.json(message);
 });
 
-messageRouter.post("/message", async (c) => {
+messageRouter.post("/", async (c) => {
   const message = await c.req.json<SendMessageRequestDto>();
 
   const response = await messageService.sendMessage(message);
@@ -20,7 +20,7 @@ messageRouter.post("/message", async (c) => {
   return c.json(response);
 });
 
-messageRouter.delete("/message/:id", async (c) => {
+messageRouter.delete("/:id", async (c) => {
   const messageId = c.req.param("id");
 
   const response = await messageService.deleteMessage(messageId);
@@ -28,7 +28,7 @@ messageRouter.delete("/message/:id", async (c) => {
   return c.json(response);
 });
 
-messageRouter.patch("/message/:id", async (c) => {
+messageRouter.patch("/:id", async (c) => {
   const message = await c.req.json<UpdateMessageRequestDto>();
 
   const response = await messageService.updateMessage(message);
