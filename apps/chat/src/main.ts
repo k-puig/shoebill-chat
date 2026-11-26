@@ -1,11 +1,14 @@
-import { db, migrate, userProfilesTable } from "@shoebill/schema";
+import { userProfilesTable } from "@shoebill/schema";
+import { drizzle } from "drizzle-orm/node-postgres";
+import { migrate } from "drizzle-orm/node-postgres/migrator";
 import { Hono } from "hono";
 import { logger } from "hono/logger";
 
-import { authRouter } from "./service/auth/auth-router.ts";
-import { messageRouter } from "./service/chat/message-router.ts";
-import { userRouter } from "./service/users/user-router.ts";
+import { AuthRouter } from "./service/auth/auth-router.ts";
+import { MessageRouter } from "./service/chat/message-router.ts";
+import { UserRouter } from "./service/users/user-router.ts";
 
+const db = drizzle(process.env.DATABASE_URL!);
 await migrate(db, { migrationsFolder: "./drizzle" });
 
 const app = new Hono().basePath("/api/v1");
@@ -23,9 +26,9 @@ app.get("/", async (c) => {
   return c.json({ text: "Hello world" });
 });
 
-app.route("/auth", authRouter);
-app.route("/message", messageRouter);
-app.route("/user", userRouter);
+app.route("/auth", AuthRouter(db));
+app.route("/message", MessageRouter(db));
+app.route("/user", UserRouter(db));
 
 Bun.serve({
   port: 3000,

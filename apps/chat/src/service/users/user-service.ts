@@ -1,6 +1,15 @@
+import type { NodePgDatabase } from "drizzle-orm/node-postgres";
+
 import type { FetchUserResponse } from "./rest-dto/responses/fetch-user-response.ts";
+import { UserRepository } from "./user-repository";
 
 export class UserService {
+  private userRepository: UserRepository;
+
+  constructor(db: NodePgDatabase) {
+    this.userRepository = new UserRepository(db);
+  }
+
   async fetchUser(userId: string): Promise<FetchUserResponse> {
     //TODO: needs more business logic like DB and shit
     console.log(`TODO: NEEDS TO USE THE GIVEN USERID ${userId}`);
