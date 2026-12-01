@@ -6,3 +6,4 @@ node_modules/
 *.crt
 *.key
 data/
+.zed/
