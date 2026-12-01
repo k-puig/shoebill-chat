@@ -1,5 +1,5 @@
 import { bigint, pgTable, varchar } from "drizzle-orm/pg-core";
-import { AnyPgColumn } from "drizzle-orm/pg-core/columns";
+import type { AnyPgColumn } from "drizzle-orm/pg-core/columns";
 
 import { channelsTable } from "./channel.ts";
 import { userProfilesTable } from "./user-profile.ts";

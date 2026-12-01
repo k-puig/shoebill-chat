@@ -1,12 +1,18 @@
-import type { SuccessFailureMessageDto } from "../../lib/generic-dto/response/success-message-response.ts";
+import type { NodePgDatabase } from "drizzle-orm/node-postgres";
+
+import { MessageRepository } from "./message-repository";
 import type { SendMessageRequestDto } from "./rest-dto/request/send-message-request-dto.ts";
 import type { UpdateMessageRequestDto } from "./rest-dto/request/update-message-request-dto.ts";
 import type { FetchMessageResponseDto } from "./rest-dto/response/message-response.ts";
+import type { SuccessFailureMessageDto } from "./rest-dto/response/success-failure-message-dto.ts";
 
-//TODO: for now this mono service will be fine, but eventually i'd like to
-//      split this into it's own separate classes. Maybe flatten it one more
-//      makes maintainance way better
 export class MessageService {
+  private messageRepository: MessageRepository;
+
+  constructor(db: NodePgDatabase) {
+    this.messageRepository = new MessageRepository(db);
+  }
+
   async sendMessage(
     message: SendMessageRequestDto,
   ): Promise<SuccessFailureMessageDto> {

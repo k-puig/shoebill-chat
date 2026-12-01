@@ -21,7 +21,11 @@ services:
       context: .
       dockerfile: apps/chat/Dockerfile
     environment:
+      - PORT=${BACKEND_PORT}
       - DATABASE_URL=${DATABASE_URL}
+      - JWT_SECRET=${JWT_SECRET}
+      - VALKEY_PASSWORD=${VALKEY_PASSWORD}
+      - SHOEBILL_INIT_CODE=${SHOEBILL_INIT_CODE}
     depends_on:
       shoebill-db:
         condition: service_healthy
