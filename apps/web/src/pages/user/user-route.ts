@@ -1,5 +1,5 @@
 import { UserPage } from "@pages/user/user-page.tsx";
-import { fetchUser } from "@pages/user/user-api.ts";
+import { fetchUser } from "@pages/user/api/user-api";
 import { rootRoute } from "@router";
 import { createRoute } from "@tanstack/react-router";
 import { createElement } from "react";
