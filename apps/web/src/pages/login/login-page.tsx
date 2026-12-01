@@ -1,5 +1,5 @@
-import { useState } from "react";
 import { login } from "@pages/login/login-api.ts";
+import { useState } from "react";
 
 export function LoginPage() {
   const [username, setUsername] = useState("");
@@ -28,9 +28,7 @@ export function LoginPage() {
         </div>
         <div className="h-screen" />
         <div>
-          <p>
-            {`${username}:${password}`}
-          </p>
+          <p>{`${username}:${password}`}</p>
         </div>
       </div>
     </>

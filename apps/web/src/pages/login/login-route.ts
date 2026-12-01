@@ -1,20 +1,19 @@
-import { createRoute } from "@tanstack/react-router"
-import { rootRoute } from "@router"
-import { LoginPage } from "@pages/login/login-page.tsx"
+import { LoginPage } from "@pages/login/login-page.tsx";
+import { rootRoute } from "@router";
+import { createRoute } from "@tanstack/react-router";
 
 export const loginRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: "login",
-  component: LoginPage
-})
+  component: LoginPage,
+});
 
 export const loginIndexRoute = createRoute({
   getParentRoute: () => loginRoute,
-  path: "/"
-})
+  path: "/",
+});
 
 export const loginCallbackRoute = createRoute({
   getParentRoute: () => loginRoute,
   path: "/callback",
-})
-
+});
