@@ -1,4 +1,4 @@
-import "@pages/home/style/join-section.css";
+import "@pages/home/style/join-section.css"
 
 export function JoinSection() {
   return (
@@ -7,5 +7,5 @@ export function JoinSection() {
         <header>Join the flock</header>
       </div>
     </>
-  );
+  )
 }
