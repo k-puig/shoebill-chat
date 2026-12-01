@@ -10,6 +10,7 @@ export default defineConfig({
     alias: {
       "@pages": fileURLToPath(new URL("./src/pages", import.meta.url)),
       "@global": fileURLToPath(new URL("./src/global", import.meta.url)),
+      "@schema": fileURLToPath(new URL("./src/schema", import.meta.url)),
       "@query": fileURLToPath(new URL("./src/query.ts", import.meta.url)),
       "@router": fileURLToPath(new URL("./src/router.ts", import.meta.url)),
     },

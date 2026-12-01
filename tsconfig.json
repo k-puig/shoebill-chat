@@ -4,7 +4,8 @@
       "@pages/*": ["./apps/web/src/pages/*"],
       "@global/*": ["./apps/web/src/global/*"],
       "@router": ["./apps/web/src/router.ts"],
-      "@query": ["./apps/web/src/query.ts"]
+      "@query": ["./apps/web/src/query.ts"],
+      "@schema/*": ["./apps/web/src/schema/*"]
     },
     // Environment setup & latest features
     "lib": ["ESNext", "DOM", "DOM.Iterable"],

@@ -1,6 +1,6 @@
 export interface FetchUserResponse {
-  userId: string;
-  username: string;
-  nickname: string;
-  profilePicture: string;
+  userId: string,
+  username: string,
+  nickname: string,
+  profilePicture: string
 }
