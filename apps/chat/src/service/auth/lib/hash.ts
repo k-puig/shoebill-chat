@@ -1,9 +1,12 @@
-async function hash(password: string): Promise<string> {
+async function hashPassword(password: string): Promise<string> {
   return Bun.password.hash(password);
 }
 
-async function verify(digest: string, password: string): Promise<boolean> {
+async function verifyPassword(
+  digest: string,
+  password: string,
+): Promise<boolean> {
   return Bun.password.verify(password, digest);
 }
 
-export { hash, verify };
+export { hashPassword, verifyPassword };

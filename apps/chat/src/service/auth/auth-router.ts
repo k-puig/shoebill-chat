@@ -4,14 +4,14 @@ import * as cookies from "hono/cookie";
 
 import { AuthService } from "./auth-service";
 
-export function AuthRouter(db: NodePgDatabase): Hono {
-  const authRouter = new Hono().basePath("/");
+export function authRouter(db: NodePgDatabase): Hono {
+  const router = new Hono().basePath("/");
   const authService = new AuthService(db);
 
-  authRouter.post("/login", async (c) => {
+  router.post("/login", async (c) => {
     cookies.getCookie(c, "hi");
   });
-  authRouter.post("/token", async (c) => {});
+  router.post("/token", async (c) => {});
 
-  return authRouter;
+  return router;
 }

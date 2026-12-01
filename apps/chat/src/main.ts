@@ -4,33 +4,30 @@ import { migrate } from "drizzle-orm/node-postgres/migrator";
 import { Hono } from "hono";
 import { logger } from "hono/logger";
 
-import { AuthRouter } from "./service/auth/auth-router.ts";
-import { MessageRouter } from "./service/chat/message-router.ts";
-import { UserRouter } from "./service/users/user-router.ts";
+import { loadConfig } from "./config/load.ts";
+import { authRouter } from "./service/auth/auth-router.ts";
+import { messageRouter } from "./service/chat/message-router.ts";
+import { guildRouter } from "./service/guilds/guild-router.ts";
+import { userRouter } from "./service/users/user-router.ts";
 
-const db = drizzle(process.env.DATABASE_URL!);
+const config = loadConfig();
+
+const db = drizzle(config.dbUrl);
 await migrate(db, { migrationsFolder: "./drizzle" });
 
 const app = new Hono().basePath("/api/v1");
 app.use(logger());
 
 app.get("/", async (c) => {
-  if (c.req.query("test-db") === "1") {
-    const [profile] = await db
-      .insert(userProfilesTable)
-      .values({ name: "DB connection test" })
-      .returning({ id: userProfilesTable.id });
-    return c.json(profile, 201);
-  }
-
   return c.json({ text: "Hello world" });
 });
 
-app.route("/auth", AuthRouter(db));
-app.route("/message", MessageRouter(db));
-app.route("/user", UserRouter(db));
+app.route("/auth", authRouter(db));
+app.route("/guild", guildRouter(db));
+app.route("/message", messageRouter(db));
+app.route("/user", userRouter(db));
 
 Bun.serve({
-  port: 3000,
+  port: config.port,
   fetch: app.fetch,
 });

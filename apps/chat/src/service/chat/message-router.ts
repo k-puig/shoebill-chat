@@ -5,17 +5,17 @@ import { MessageService } from "./message-service";
 import type { SendMessageRequestDto } from "./rest-dto/request/send-message-request-dto";
 import type { UpdateMessageRequestDto } from "./rest-dto/request/update-message-request-dto";
 
-export function MessageRouter(db: NodePgDatabase): Hono {
-  const messageRouter = new Hono().basePath("/");
+export function messageRouter(db: NodePgDatabase): Hono {
+  const router = new Hono().basePath("/");
   const messageService = new MessageService(db);
 
-  messageRouter.get("/:id", async (c) => {
+  router.get("/:id", async (c) => {
     const id = c.req.param("id");
     const message = await messageService.fetchMessage(id);
     return c.json(message);
   });
 
-  messageRouter.post("/", async (c) => {
+  router.post("/", async (c) => {
     const message = await c.req.json<SendMessageRequestDto>();
 
     const response = await messageService.sendMessage(message);
@@ -23,7 +23,7 @@ export function MessageRouter(db: NodePgDatabase): Hono {
     return c.json(response);
   });
 
-  messageRouter.delete("/:id", async (c) => {
+  router.delete("/:id", async (c) => {
     const messageId = c.req.param("id");
 
     const response = await messageService.deleteMessage(messageId);
@@ -31,7 +31,7 @@ export function MessageRouter(db: NodePgDatabase): Hono {
     return c.json(response);
   });
 
-  messageRouter.patch("/:id", async (c) => {
+  router.patch("/:id", async (c) => {
     const message = await c.req.json<UpdateMessageRequestDto>();
 
     const response = await messageService.updateMessage(message);
@@ -39,5 +39,5 @@ export function MessageRouter(db: NodePgDatabase): Hono {
     return c.json(response);
   });
 
-  return messageRouter;
+  return router;
 }
