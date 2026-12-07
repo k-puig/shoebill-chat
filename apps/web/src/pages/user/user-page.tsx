@@ -1,14 +1,27 @@
-import { currentUserRoute } from "@pages/user/user-route.ts";
+import { Error } from "@global/components/error/error";
+import { Loading } from "@global/components/loading/loading";
+import { fetchUserQuery } from "@pages/user/api/queries/fetch-user-query";
+import { currentUserRoute } from "@pages/user/user-route";
+import { useQuery } from "@tanstack/react-query";
+import { UserInformation } from "./components/user-information";
 
-export function UserPage() {
-  const user = currentUserRoute.useLoaderData();
+export function UserProfilePage() {
+  const { id } = currentUserRoute.useParams();
+  const { status, data, error } = useQuery(fetchUserQuery(id));
 
   return (
-    <main className="p-6">
-      <h1 className="mb-4 text-2xl font-bold">User information</h1>
-      <pre className="overflow-auto whitespace-pre-wrap wrap-break-word rounded bg-slate-100 p-4">
-        {JSON.stringify(user, null, 2)}
-      </pre>
+    <main className="min-h-screen flex justify-center">
+      <div className="flex flex-col items-center gap-4 text-center">
+        {status === "pending" ? (
+          <Loading />
+        ) : status === "error" ? (
+          <Error error={error} />
+        ) : (
+          <>
+            <UserInformation {...data} />
+          </>
+        )}
+      </div>
     </main>
   );
 }

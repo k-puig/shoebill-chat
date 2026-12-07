@@ -18,7 +18,7 @@ export class UserService {
       username: "tung-tung-tung-sahur",
       nickname: "tungx3",
       profilePicture:
-        "https://www.redbubble.com/i/sticker/Tung-Tung-Tung-Sahur-Italian-Brainrot-by-LookinFreshh/170050153/7sgk",
+        "https://upload.wikimedia.org/wikipedia/commons/1/12/Full_image_of_Tung_Tung_Tung_Sahur.png?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original",
     };
     return templateUser;
   }

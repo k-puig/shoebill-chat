@@ -23,10 +23,6 @@ const indexRoute = createRoute({
   component: HomePage,
 });
 
-const routeTree = rootRoute.addChildren([
-  indexRoute,
-  loginRoute,
-  userRoute,
-]);
+const routeTree = rootRoute.addChildren([indexRoute, loginRoute, userRoute]);
 
 export const router = createRouter({ routeTree });
