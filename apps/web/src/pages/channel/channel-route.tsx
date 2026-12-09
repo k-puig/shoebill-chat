@@ -11,7 +11,7 @@ export const currentChannelRoute = createRoute({
   getParentRoute: () => channelBaseRoute,
   path: "$id",
   component: ChannelPage,
-  pendingMs: 0
+  pendingMs: 0,
 });
 
 export const channelRoute = channelBaseRoute.addChildren([currentChannelRoute]);

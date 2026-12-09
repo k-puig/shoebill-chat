@@ -1,9 +1,7 @@
 export function ChannelPage() {
   return (
     <>
-      <div>
-        chungus
-      </div>
+      <div>chungus</div>
     </>
-  )
+  );
 }

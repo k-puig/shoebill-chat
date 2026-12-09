@@ -3,6 +3,7 @@ import { Loading } from "@global/components/custom/loading/loading";
 import { fetchUserQuery } from "@pages/user/api/queries/fetch-user-query";
 import { currentUserRoute } from "@pages/user/user-route";
 import { useQuery } from "@tanstack/react-query";
+
 import { UserInformation } from "./components/user-information";
 
 export function UserProfilePage() {

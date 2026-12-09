@@ -1,4 +1,4 @@
-import type { FetchUserResponse } from "@pages/user/api/rest-dto/responses/fetch-user-response"
+import type { FetchUserResponse } from "@pages/user/api/rest-dto/responses/fetch-user-response";
 
 export function UserInformation(userInformation: FetchUserResponse) {
   return (
