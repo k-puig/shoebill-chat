@@ -1,6 +1,7 @@
 import { HomePage } from "@pages/home/home-page.tsx";
 import { loginRoute } from "@pages/login/login-route.ts";
 import { userRoute } from "@pages/user/user-route.ts";
+import { channelRoute } from "@pages/channel/channel-route.tsx";
 import {
   createRootRoute,
   createRoute,
@@ -23,6 +24,7 @@ const indexRoute = createRoute({
   component: HomePage,
 });
 
-const routeTree = rootRoute.addChildren([indexRoute, loginRoute, userRoute]);
+const routeTree = rootRoute.addChildren([indexRoute, loginRoute, userRoute,
+  channelRoute]);
 
 export const router = createRouter({ routeTree });
