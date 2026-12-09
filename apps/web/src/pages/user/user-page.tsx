@@ -1,5 +1,5 @@
-import { Error } from "@global/components/error/error";
-import { Loading } from "@global/components/loading/loading";
+import { Error } from "@global/components/custom/error/error";
+import { Loading } from "@global/components/custom/loading/loading";
 import { fetchUserQuery } from "@pages/user/api/queries/fetch-user-query";
 import { currentUserRoute } from "@pages/user/user-route";
 import { useQuery } from "@tanstack/react-query";
