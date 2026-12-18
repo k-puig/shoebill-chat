@@ -15,7 +15,7 @@
   "aliases": {
     "components": "@global/components/shadcn",
     "utils": "@lib/utils",
-    "ui": "@global/components/shadcn",
+    "ui": "@global/components/shadcn/primitives",
     "lib": "@lib"
   },
   "menuColor": "default",

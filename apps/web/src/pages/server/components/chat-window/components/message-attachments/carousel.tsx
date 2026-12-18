@@ -1,4 +1,4 @@
-import { Button } from "@global/components/shadcn/button";
+import { Button } from "@global/components/shadcn/primitives/button";
 import { cn } from "cn";
 import useEmblaCarousel, {
   type UseEmblaCarouselType,

@@ -23,7 +23,7 @@ export function ChatWindow() {
   }
   return (
     <>
-      <div className="bg-[#282c34]">chungus
+      <div className="bg-[#282c34] flex-direction-row w-.66">chungus
         {testArray.map((message, index) => (
           <Message key={`${message.messageId}-${index}`} {...message} />
         ))}
