@@ -2,26 +2,39 @@ import { MessageAttachments } from "@pages/channel/components/message-attachment
 import type { FetchMessagesResponse } from "@pages/channel/rest-dto/responses/fetch-messages-response";
 
 export function Message(messageProps: FetchMessagesResponse) {
-
   return (
     <div
       //TODO: Use jwt to determine and keep track of current
       //      user here.
-      className={`flex ${messageProps.senderId === "1" ? "justify-end" : "justify-start"}`}
+      className={`flex w-full min-w-0 flex-col gap-2 ${
+        messageProps.senderId === "user-1" ? "items-end" : "items-start"
+      }`}
     >
       <div
-        className={`max-w-[80%] rounded-lg p-3 ${
-          //TODO: Use jwt to determine and keep track of current
-          //      user here.
-          messageProps.senderId === "1"
-            ? "bg-blue-500 text-white"
-            : "bg-gray-200 text-gray-800"
+        className={`flex w-full max-w-md min-w-0 flex-col gap-2 ${
+          messageProps.senderId === "user-1" ? "items-end" : "items-start"
         }`}
       >
         {messageProps.media && messageProps.media.length > 0 ? (
-          <MessageAttachments attachments={messageProps.media} />
+          <div
+            className={`w-64 min-w-0 ${
+              messageProps.senderId === "user-1" ? "ml-auto" : "mr-auto"
+            }`}
+          >
+            <MessageAttachments attachments={messageProps.media} />
+          </div>
         ) : null}
+      <div
+        className={`max-w-[80%] rounded-lg p-3  ${
+          //TODO: Use jwt to determine and keep track of current
+          //      user here.
+          messageProps.senderId === "user-1"
+            ? "bg-[#adebb3] text-black"
+            : "bg-[#31363f] text-white"
+        }`}
+      >
         {messageProps.message}
+      </div>
       </div>
     </div>
   );

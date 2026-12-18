@@ -1,4 +1,4 @@
-import "@global/components/navbar/navbar.css";
+import "./navbar.css";
 import { NavBarCenter } from "./components/navbar-center";
 import { NavBarLeft } from "./components/navbar-left";
 import { NavBarRight } from "./components/navbar-right";
