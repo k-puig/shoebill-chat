@@ -1,5 +1,5 @@
-import { MessageAttachments } from "@pages/channel/components/message-attachments/message-media";
-import type { FetchMessagesResponse } from "@pages/channel/rest-dto/responses/fetch-messages-response";
+import { MessageAttachments } from "@pages/server/components/chat-window/components/message-attachments/message-media";
+import type { FetchMessagesResponse } from "@pages/server/components/chat-window/rest-dto/responses/fetch-messages-response";
 
 export function Message(messageProps: FetchMessagesResponse) {
   return (

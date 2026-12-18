@@ -1,4 +1,4 @@
-import { channelRoute } from "@pages/channel/channel-route.tsx";
+import { chatWindowRoute } from "@pages/server/components/chat-window/chat-window-route";
 import { HomePage } from "@pages/home/home-page.tsx";
 import { loginRoute } from "@pages/login/login-route.ts";
 import { userRoute } from "@pages/user/user-route.ts";
@@ -28,7 +28,7 @@ const routeTree = rootRoute.addChildren([
   indexRoute,
   loginRoute,
   userRoute,
-  channelRoute,
+  chatWindowRoute,
 ]);
 
 export const router = createRouter({ routeTree });

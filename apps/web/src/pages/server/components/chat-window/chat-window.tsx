@@ -1,7 +1,7 @@
 import { Message } from "./components/message";
 import type { FetchMessagesResponse } from "./rest-dto/responses/fetch-messages-response";
 
-export function ChannelPage() {
+export function ChatWindow() {
 
   const testArray: FetchMessagesResponse[] = []
 
