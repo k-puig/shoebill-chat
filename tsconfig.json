@@ -3,6 +3,7 @@
     "paths": {
       "@pages/*": ["./apps/web/src/pages/*"],
       "@global/*": ["./apps/web/src/global/*"],
+      "@lib/*": ["./apps/web/src/lib/*"],
       "@router": ["./apps/web/src/router.ts"],
       "@query": ["./apps/web/src/query.ts"],
       "@schema/*": ["./apps/web/src/schema/*"]
