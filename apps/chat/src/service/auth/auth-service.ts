@@ -1,11 +1,15 @@
-import type { NodePgDatabase } from "drizzle-orm/node-postgres";
+import type { AuthRepository } from "./auth-repository.ts";
 
-import { AuthRepository } from "./auth-repository";
+export interface AuthService {}
 
-export class AuthService {
-  private authRepository: AuthRepository;
+class AuthServiceImpl implements AuthService {
+  private readonly authRepository: AuthRepository;
 
-  constructor(db: NodePgDatabase) {
-    this.authRepository = new AuthRepository(db);
+  constructor(authRepository: AuthRepository) {
+    this.authRepository = authRepository;
   }
+}
+
+export function createAuthService(authRepository: AuthRepository): AuthService {
+  return new AuthServiceImpl(authRepository);
 }

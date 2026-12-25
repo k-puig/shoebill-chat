@@ -1,11 +1,9 @@
-import type { NodePgDatabase } from "drizzle-orm/node-postgres";
 import { Hono } from "hono";
 
-import { GuildService } from "./guild-service";
+import type { GuildService } from "./guild-service.ts";
 
-export function guildRouter(db: NodePgDatabase): Hono {
+export function guildRouter(guildService: GuildService): Hono {
   const router = new Hono().basePath("/");
-  const guildService = new GuildService(db);
 
   return router;
 }

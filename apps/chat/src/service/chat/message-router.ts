@@ -1,13 +1,11 @@
-import type { NodePgDatabase } from "drizzle-orm/node-postgres";
 import { Hono } from "hono";
 
-import { MessageService } from "./message-service";
-import type { SendMessageRequestDto } from "./rest-dto/request/send-message-request-dto";
-import type { UpdateMessageRequestDto } from "./rest-dto/request/update-message-request-dto";
+import type { MessageService } from "./message-service.ts";
+import type { SendMessageRequestDto } from "./rest-dto/request/send-message-request-dto.ts";
+import type { UpdateMessageRequestDto } from "./rest-dto/request/update-message-request-dto.ts";
 
-export function messageRouter(db: NodePgDatabase): Hono {
+export function messageRouter(messageService: MessageService): Hono {
   const router = new Hono().basePath("/");
-  const messageService = new MessageService(db);
 
   router.get("/:id", async (c) => {
     const id = c.req.param("id");

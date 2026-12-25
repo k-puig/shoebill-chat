@@ -5,10 +5,26 @@ import { Hono } from "hono";
 import { logger } from "hono/logger";
 
 import { loadConfig } from "./config/load.ts";
-import { authRouter } from "./service/auth/auth-router.ts";
-import { messageRouter } from "./service/chat/message-router.ts";
-import { guildRouter } from "./service/guilds/guild-router.ts";
-import { userRouter } from "./service/users/user-router.ts";
+import {
+  authRouter,
+  createAuthRepository,
+  createAuthService,
+} from "./service/auth/index.ts";
+import {
+  createMessageRepository,
+  createMessageService,
+  messageRouter,
+} from "./service/chat/index.ts";
+import {
+  createGuildRepository,
+  createGuildService,
+  guildRouter,
+} from "./service/guilds/index.ts";
+import {
+  createUserRepository,
+  createUserService,
+  userRouter,
+} from "./service/users/index.ts";
 
 const config = loadConfig();
 
@@ -22,10 +38,22 @@ app.get("/", async (c) => {
   return c.json({ text: "Hello world" });
 });
 
-app.route("/auth", authRouter(db));
-app.route("/guild", guildRouter(db));
-app.route("/message", messageRouter(db));
-app.route("/user", userRouter(db));
+const authRepository = createAuthRepository(db);
+const authService = createAuthService(authRepository);
+
+const guildRepository = createGuildRepository(db);
+const guildService = createGuildService(guildRepository);
+
+const messageRepository = createMessageRepository(db);
+const messageService = createMessageService(messageRepository);
+
+const userRepository = createUserRepository(db);
+const userService = createUserService(userRepository);
+
+app.route("/auth", authRouter(authService));
+app.route("/guild", guildRouter(guildService));
+app.route("/message", messageRouter(messageService));
+app.route("/user", userRouter(userService));
 
 Bun.serve({
   port: config.port,

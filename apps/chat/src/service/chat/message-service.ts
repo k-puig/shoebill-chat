@@ -1,16 +1,25 @@
-import type { NodePgDatabase } from "drizzle-orm/node-postgres";
-
-import { MessageRepository } from "./message-repository";
+import type { MessageRepository } from "./message-repository.ts";
 import type { SendMessageRequestDto } from "./rest-dto/request/send-message-request-dto.ts";
 import type { UpdateMessageRequestDto } from "./rest-dto/request/update-message-request-dto.ts";
 import type { FetchMessageResponseDto } from "./rest-dto/response/message-response.ts";
 import type { SuccessFailureMessageDto } from "./rest-dto/response/success-failure-message-dto.ts";
 
-export class MessageService {
-  private messageRepository: MessageRepository;
+export interface MessageService {
+  sendMessage(
+    message: SendMessageRequestDto,
+  ): Promise<SuccessFailureMessageDto>;
+  fetchMessage(messageId: string): Promise<FetchMessageResponseDto>;
+  deleteMessage(messageId: string): Promise<SuccessFailureMessageDto>;
+  updateMessage(
+    message: UpdateMessageRequestDto,
+  ): Promise<SuccessFailureMessageDto>;
+}
 
-  constructor(db: NodePgDatabase) {
-    this.messageRepository = new MessageRepository(db);
+class MessageServiceImpl implements MessageService {
+  private readonly messageRepository: MessageRepository;
+
+  constructor(messageRepository: MessageRepository) {
+    this.messageRepository = messageRepository;
   }
 
   async sendMessage(
@@ -70,4 +79,10 @@ export class MessageService {
     };
     return response;
   }
+}
+
+export function createMessageService(
+  messageRepository: MessageRepository,
+): MessageService {
+  return new MessageServiceImpl(messageRepository);
 }

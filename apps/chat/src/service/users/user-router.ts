@@ -1,11 +1,9 @@
-import type { NodePgDatabase } from "drizzle-orm/node-postgres";
 import { Hono } from "hono";
 
-import { UserService } from "./user-service";
+import type { UserService } from "./user-service.ts";
 
-export function userRouter(db: NodePgDatabase): Hono {
+export function userRouter(userService: UserService): Hono {
   const router = new Hono().basePath("/");
-  const userService = new UserService(db);
 
   router.get("/:id", async (c) => {
     const id = c.req.param("id");

@@ -1,12 +1,10 @@
-import { NodePgDatabase } from "drizzle-orm/node-postgres";
 import { Hono } from "hono";
 import * as cookies from "hono/cookie";
 
-import { AuthService } from "./auth-service";
+import type { AuthService } from "./auth-service.ts";
 
-export function authRouter(db: NodePgDatabase): Hono {
+export function authRouter(authService: AuthService): Hono {
   const router = new Hono().basePath("/");
-  const authService = new AuthService(db);
 
   router.post("/login", async (c) => {
     cookies.getCookie(c, "hi");

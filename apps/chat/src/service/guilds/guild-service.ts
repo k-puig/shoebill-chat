@@ -1,11 +1,17 @@
-import type { NodePgDatabase } from "drizzle-orm/node-postgres";
+import type { GuildRepository } from "./guild-repository.ts";
 
-import { GuildRepository } from "./guild-repository";
+export interface GuildService {}
 
-export class GuildService {
-  private guildRepository: GuildRepository;
+class GuildServiceImpl implements GuildService {
+  private readonly guildRepository: GuildRepository;
 
-  constructor(db: NodePgDatabase) {
-    this.guildRepository = new GuildRepository(db);
+  constructor(guildRepository: GuildRepository) {
+    this.guildRepository = guildRepository;
   }
+}
+
+export function createGuildService(
+  guildRepository: GuildRepository,
+): GuildService {
+  return new GuildServiceImpl(guildRepository);
 }

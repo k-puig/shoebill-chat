@@ -1,13 +1,16 @@
-import type { NodePgDatabase } from "drizzle-orm/node-postgres";
-
 import type { FetchUserResponse } from "./rest-dto/responses/fetch-user-response.ts";
-import { UserRepository } from "./user-repository";
+import type { UserRepository } from "./user-repository.ts";
 
-export class UserService {
-  private userRepository: UserRepository;
+export interface UserService {
+  fetchUser(userId: string): Promise<FetchUserResponse>;
+  fetchUsers(serverId: string): Promise<FetchUserResponse[]>;
+}
 
-  constructor(db: NodePgDatabase) {
-    this.userRepository = new UserRepository(db);
+class UserServiceImpl implements UserService {
+  private readonly userRepository: UserRepository;
+
+  constructor(userRepository: UserRepository) {
+    this.userRepository = userRepository;
   }
 
   async fetchUser(userId: string): Promise<FetchUserResponse> {
@@ -37,4 +40,8 @@ export class UserService {
     result.push(templateUser);
     return result;
   }
+}
+
+export function createUserService(userRepository: UserRepository): UserService {
+  return new UserServiceImpl(userRepository);
 }
