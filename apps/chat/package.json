@@ -16,6 +16,8 @@
     "typescript": "^7"
   },
   "dependencies": {
+    "@hono/swagger-ui": "^0.6.5",
+    "@hono/zod-openapi": "^1.7.0",
     "@shoebill/schema": "workspace:*",
     "dotenv": "^18.0.10",
     "drizzle-orm": "^1.0.0-rc.6",

@@ -39,7 +39,7 @@ app.get("/", async (c) => {
 });
 
 const authRepository = createAuthRepository(db);
-const authService = createAuthService(authRepository);
+const authService = createAuthService(authRepository, config.jwtSecret);
 
 const guildRepository = createGuildRepository(db);
 const guildService = createGuildService(guildRepository);

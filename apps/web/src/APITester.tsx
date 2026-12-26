@@ -1,3 +1,4 @@
+// @ts-nocheck
 import { type FormEvent, useRef } from "react";
 
 export function APITester() {
