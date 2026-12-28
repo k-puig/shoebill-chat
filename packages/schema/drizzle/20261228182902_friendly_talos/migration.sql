@@ -27,8 +27,14 @@ CREATE TABLE "message" (
 );
 --> statement-breakpoint
 CREATE TABLE "user_cred" (
-	"userId" bigint,
+	"userId" bigint UNIQUE,
 	"passwordHash" varchar(255) NOT NULL
+);
+--> statement-breakpoint
+CREATE TABLE "user_refresh" (
+	"userId" bigint UNIQUE,
+	"rtoken" varchar(255) NOT NULL,
+	"expires" timestamp with time zone NOT NULL
 );
 --> statement-breakpoint
 CREATE TABLE "user_profile" (
@@ -44,4 +50,5 @@ ALTER TABLE "message_reaction" ADD CONSTRAINT "message_reaction_user_profile_id_
 ALTER TABLE "message" ADD CONSTRAINT "message_reply_id_message_id_fkey" FOREIGN KEY ("reply_id") REFERENCES "message"("id");--> statement-breakpoint
 ALTER TABLE "message" ADD CONSTRAINT "message_channel_id_channel_id_fkey" FOREIGN KEY ("channel_id") REFERENCES "channel"("id");--> statement-breakpoint
 ALTER TABLE "message" ADD CONSTRAINT "message_user_profile_id_user_profile_id_fkey" FOREIGN KEY ("user_profile_id") REFERENCES "user_profile"("id");--> statement-breakpoint
-ALTER TABLE "user_cred" ADD CONSTRAINT "user_cred_userId_user_profile_id_fkey" FOREIGN KEY ("userId") REFERENCES "user_profile"("id");
+ALTER TABLE "user_cred" ADD CONSTRAINT "user_cred_userId_user_profile_id_fkey" FOREIGN KEY ("userId") REFERENCES "user_profile"("id");--> statement-breakpoint
+ALTER TABLE "user_refresh" ADD CONSTRAINT "user_refresh_userId_user_profile_id_fkey" FOREIGN KEY ("userId") REFERENCES "user_profile"("id");

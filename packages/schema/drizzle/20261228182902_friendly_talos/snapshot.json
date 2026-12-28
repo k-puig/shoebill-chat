@@ -1,7 +1,7 @@
 {
   "version": "8",
   "dialect": "postgres",
-  "id": "fd832a47-d11a-43ea-a6e4-cc1a74dce87f",
+  "id": "926f6f0f-7755-45d2-906b-0c2209036dc4",
   "prevIds": [
     "00000000-0000-0000-0000-000000000000"
   ],
@@ -42,6 +42,12 @@
     {
       "isRlsEnabled": false,
       "name": "user_cred",
+      "entityType": "tables",
+      "schema": "public"
+    },
+    {
+      "isRlsEnabled": false,
+      "name": "user_refresh",
       "entityType": "tables",
       "schema": "public"
     },
@@ -302,6 +308,45 @@
     {
       "type": "bigint",
       "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "userId",
+      "entityType": "columns",
+      "schema": "public",
+      "table": "user_refresh"
+    },
+    {
+      "type": "varchar(255)",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "rtoken",
+      "entityType": "columns",
+      "schema": "public",
+      "table": "user_refresh"
+    },
+    {
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "expires",
+      "entityType": "columns",
+      "schema": "public",
+      "table": "user_refresh"
+    },
+    {
+      "type": "bigint",
+      "typeSchema": null,
       "notNull": true,
       "dimensions": 0,
       "default": null,
@@ -480,6 +525,23 @@
       "table": "user_cred"
     },
     {
+      "nameExplicit": false,
+      "columns": [
+        "userId"
+      ],
+      "schemaTo": "public",
+      "tableTo": "user_profile",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "NO ACTION",
+      "name": "user_refresh_userId_user_profile_id_fkey",
+      "entityType": "fks",
+      "schema": "public",
+      "table": "user_refresh"
+    },
+    {
       "columns": [
         "id"
       ],
@@ -518,6 +580,28 @@
       "schema": "public",
       "table": "user_profile",
       "entityType": "pks"
+    },
+    {
+      "nameExplicit": false,
+      "columns": [
+        "userId"
+      ],
+      "nullsNotDistinct": false,
+      "name": "user_cred_userId_key",
+      "schema": "public",
+      "table": "user_cred",
+      "entityType": "uniques"
+    },
+    {
+      "nameExplicit": false,
+      "columns": [
+        "userId"
+      ],
+      "nullsNotDistinct": false,
+      "name": "user_refresh_userId_key",
+      "schema": "public",
+      "table": "user_refresh",
+      "entityType": "uniques"
     },
     {
       "nameExplicit": false,
