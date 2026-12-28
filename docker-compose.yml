@@ -20,6 +20,7 @@ services:
     build:
       context: .
       dockerfile: apps/chat/Dockerfile
+    restart: on-failure:10
     environment:
       - PORT=${BACKEND_PORT}
       - DATABASE_URL=${DATABASE_URL}

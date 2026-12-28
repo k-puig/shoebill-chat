@@ -7,7 +7,6 @@ import type { AuthService } from "./auth-service.ts";
 export function authRouter(authService: AuthService): Hono {
   const router = new Hono().basePath("/");
 
-  router.post("/login", async (c) => {});
   router.post("/token", async (c) => {
     const body = await c.req.json();
     const credentialsResult = userTokenRequest.safeParse(body);
