@@ -70,7 +70,7 @@ class AuthServiceImpl implements AuthService {
     // Default: refresh in 30 days
     // TODO: Make this configurable
     const refreshExpiresAt = new Date(Date.now() + 30 * 24 * 60 * 60 * 1000);
-    const refreshResult = await this.authRepository.updateRefreshToken(
+    const refreshResult = await this.authRepository.createRefreshToken(
       credential.userId,
       result.refreshToken,
       refreshExpiresAt,

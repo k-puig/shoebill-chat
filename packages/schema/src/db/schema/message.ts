@@ -1,4 +1,4 @@
-import { bigint, pgTable, varchar } from "drizzle-orm/pg-core";
+import { bigint, pgTable, uuid, varchar } from "drizzle-orm/pg-core";
 import type { AnyPgColumn } from "drizzle-orm/pg-core/columns";
 
 import { channelsTable } from "./channel.ts";
@@ -10,12 +10,12 @@ export const messagesTable = pgTable("message", {
   replyId: bigint("reply_id", { mode: "number" }).references(
     (): AnyPgColumn => messagesTable.id,
   ),
-  channelId: bigint("channel_id", { mode: "number" }).references(
-    () => channelsTable.id,
-  ),
-  userProfileId: bigint("user_profile_id", { mode: "number" }).references(
-    () => userProfilesTable.id,
-  ),
+  channelId: bigint("channel_id", { mode: "number" })
+    .references(() => channelsTable.id)
+    .notNull(),
+  userProfileId: uuid("user_profile_id")
+    .references(() => userProfilesTable.id)
+    .notNull(),
 });
 
 export const messageReactionsTable = pgTable("message_reaction", {
@@ -23,7 +23,7 @@ export const messageReactionsTable = pgTable("message_reaction", {
   messageId: bigint("message_id", { mode: "number" })
     .references(() => messagesTable.id)
     .notNull(),
-  userProfileId: bigint("user_profile_id", { mode: "number" })
+  userProfileId: uuid("user_profile_id")
     .references(() => userProfilesTable.id)
     .notNull(),
 });

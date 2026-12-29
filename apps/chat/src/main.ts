@@ -55,6 +55,7 @@ app.route("/guild", guildRouter(guildService));
 app.route("/message", messageRouter(messageService));
 app.route("/user", userRouter(userService));
 
+console.log(`Starting shoebill chat server on port ${config.port}`);
 Bun.serve({
   port: config.port,
   fetch: app.fetch,

@@ -24,7 +24,10 @@ export function authRouter(authService: AuthService): Hono {
         tokenResult.error === "ambiguous_credentials" ||
         tokenResult.error === "error_making_tokens"
       ) {
-        return c.json({ message: "Internal server error" }, 500);
+        return c.json(
+          { message: `Internal server error ${tokenResult.error}` },
+          500,
+        );
       }
       return c.json({ message: "Invalid username or password" }, 401);
     }

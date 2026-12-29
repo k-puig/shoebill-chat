@@ -15,30 +15,30 @@ CREATE TABLE "guild" (
 CREATE TABLE "message_reaction" (
 	"emoji" varchar(64) NOT NULL,
 	"message_id" bigint NOT NULL,
-	"user_profile_id" bigint NOT NULL
+	"user_profile_id" uuid NOT NULL
 );
 --> statement-breakpoint
 CREATE TABLE "message" (
 	"id" bigint PRIMARY KEY GENERATED ALWAYS AS IDENTITY (sequence name "message_id_seq" INCREMENT BY 1 MINVALUE 1 MAXVALUE 9223372036854775807 START WITH 1 CACHE 1),
 	"contents" varchar(8000) NOT NULL,
 	"reply_id" bigint,
-	"channel_id" bigint,
-	"user_profile_id" bigint
+	"channel_id" bigint NOT NULL,
+	"user_profile_id" uuid NOT NULL
 );
 --> statement-breakpoint
 CREATE TABLE "user_cred" (
-	"userId" bigint UNIQUE,
+	"userId" uuid UNIQUE,
 	"passwordHash" varchar(255) NOT NULL
 );
 --> statement-breakpoint
 CREATE TABLE "user_refresh" (
-	"userId" bigint UNIQUE,
+	"userId" uuid,
 	"rtoken" varchar(255) NOT NULL,
 	"expires" timestamp with time zone NOT NULL
 );
 --> statement-breakpoint
 CREATE TABLE "user_profile" (
-	"id" bigint PRIMARY KEY GENERATED ALWAYS AS IDENTITY (sequence name "user_profile_id_seq" INCREMENT BY 1 MINVALUE 1 MAXVALUE 9223372036854775807 START WITH 1 CACHE 1),
+	"id" uuid PRIMARY KEY DEFAULT uuidv7(),
 	"username" varchar(50) UNIQUE,
 	"description" varchar(500),
 	"pronouns" varchar(50)

@@ -58,14 +58,14 @@ services:
     command: valkey-server --port 6379 --requirepass ${VALKEY_PASSWORD}
     healthcheck:
       test: ["CMD", "valkey-cli", "-a", "${VALKEY_PASSWORD}", "ping"]
-      interval: 10s
+      interval: 1s
       timeout: 5s
       retries: 3
     networks:
       - backend
 
   shoebill-db:
-    image: postgres:18-alpine
+    image: postgres:19-alpine
     healthcheck:
       test:
         [

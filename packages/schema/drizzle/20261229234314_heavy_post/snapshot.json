@@ -1,7 +1,7 @@
 {
   "version": "8",
   "dialect": "postgres",
-  "id": "926f6f0f-7755-45d2-906b-0c2209036dc4",
+  "id": "0f325818-b807-4b0f-95ff-b734af4aced3",
   "prevIds": [
     "00000000-0000-0000-0000-000000000000"
   ],
@@ -193,7 +193,7 @@
       "table": "message_reaction"
     },
     {
-      "type": "bigint",
+      "type": "uuid",
       "typeSchema": null,
       "notNull": true,
       "dimensions": 0,
@@ -256,7 +256,7 @@
     {
       "type": "bigint",
       "typeSchema": null,
-      "notNull": false,
+      "notNull": true,
       "dimensions": 0,
       "default": null,
       "generated": null,
@@ -267,9 +267,9 @@
       "table": "message"
     },
     {
-      "type": "bigint",
+      "type": "uuid",
       "typeSchema": null,
-      "notNull": false,
+      "notNull": true,
       "dimensions": 0,
       "default": null,
       "generated": null,
@@ -280,7 +280,7 @@
       "table": "message"
     },
     {
-      "type": "bigint",
+      "type": "uuid",
       "typeSchema": null,
       "notNull": false,
       "dimensions": 0,
@@ -306,7 +306,7 @@
       "table": "user_cred"
     },
     {
-      "type": "bigint",
+      "type": "uuid",
       "typeSchema": null,
       "notNull": false,
       "dimensions": 0,
@@ -345,22 +345,13 @@
       "table": "user_refresh"
     },
     {
-      "type": "bigint",
+      "type": "uuid",
       "typeSchema": null,
       "notNull": true,
       "dimensions": 0,
-      "default": null,
+      "default": "uuidv7()",
       "generated": null,
-      "identity": {
-        "type": "always",
-        "name": "user_profile_id_seq",
-        "increment": "1",
-        "startWith": "1",
-        "minValue": "1",
-        "maxValue": "9223372036854775807",
-        "cache": 1,
-        "cycle": false
-      },
+      "identity": null,
       "name": "id",
       "entityType": "columns",
       "schema": "public",
@@ -590,17 +581,6 @@
       "name": "user_cred_userId_key",
       "schema": "public",
       "table": "user_cred",
-      "entityType": "uniques"
-    },
-    {
-      "nameExplicit": false,
-      "columns": [
-        "userId"
-      ],
-      "nullsNotDistinct": false,
-      "name": "user_refresh_userId_key",
-      "schema": "public",
-      "table": "user_refresh",
       "entityType": "uniques"
     },
     {
