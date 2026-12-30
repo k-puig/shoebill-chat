@@ -30,7 +30,7 @@ describe("AuthService", () => {
       ),
     };
 
-    const authService = createAuthService(authRepo, jwtSecret);
+    const authService = createAuthService(authRepo, "hi.com", jwtSecret);
     const tokens = await authService.login("kevin", "hi"); // hi
     expect(tokens.success).toBeTrue();
     expect(tokens).toHaveProperty("token");
@@ -38,10 +38,12 @@ describe("AuthService", () => {
       const jwt = tokens.token.jwt;
       const refresh = tokens.token.refreshToken;
 
-      const validJwt = await verifyJwt(jwt, jwtSecret);
+      const validJwt = await verifyJwt(jwt, jwtSecret, "hi.com", "hi.com");
       expect(validJwt.sub).toBe("01a2c39f-8bc1-725e-af6b-f1d9673ebbe2");
 
-      expect(async () => await verifyJwt(jwt, fakeJwtSecret)).toThrowError();
+      expect(
+        async () => await verifyJwt(jwt, fakeJwtSecret, "hi.com", "hi.com"),
+      ).toThrowError();
 
       expect(isValidBase64(refresh)).toBeTrue();
     } else {

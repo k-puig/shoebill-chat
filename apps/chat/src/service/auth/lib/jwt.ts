@@ -3,23 +3,44 @@ import { type JWTPayload, jwtVerify, SignJWT } from "jose";
 const ALGORITHM = "HS256";
 const encoder = new TextEncoder();
 
-async function mintJwt(
-  payload: JWTPayload,
-  secret: string,
-  subject: string,
-  expiresIn: string | number = "15m",
-): Promise<string> {
+async function mintJwt({
+  payload,
+  secret,
+  issuer,
+  subject,
+  audience,
+  expiresIn,
+}: {
+  payload: JWTPayload;
+  secret: string;
+  issuer: string;
+  subject: string;
+  audience: string;
+  expiresIn?: string | number;
+}): Promise<string> {
+  if (!expiresIn) {
+    expiresIn = "15m";
+  }
   return new SignJWT(payload)
     .setProtectedHeader({ alg: ALGORITHM })
     .setSubject(subject)
     .setIssuedAt()
+    .setIssuer(issuer)
+    .setAudience(audience)
     .setExpirationTime(expiresIn)
     .sign(encoder.encode(secret));
 }
 
-async function verifyJwt(token: string, secret: string): Promise<JWTPayload> {
+async function verifyJwt(
+  token: string,
+  secret: string,
+  issuer: string,
+  audience: string,
+): Promise<JWTPayload> {
   const { payload } = await jwtVerify(token, encoder.encode(secret), {
     algorithms: [ALGORITHM],
+    audience: audience,
+    issuer: issuer,
   });
   return payload;
 }

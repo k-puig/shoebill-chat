@@ -26,10 +26,16 @@ export interface AuthService {
 
 class AuthServiceImpl implements AuthService {
   private readonly authRepository: AuthRepository;
+  private readonly domain: string;
   private readonly jwtSecret: string;
 
-  constructor(authRepository: AuthRepository, jwtSecret: string) {
+  constructor(
+    authRepository: AuthRepository,
+    domain: string,
+    jwtSecret: string,
+  ) {
     this.authRepository = authRepository;
+    this.domain = domain;
     this.jwtSecret = jwtSecret;
   }
 
@@ -57,7 +63,13 @@ class AuthServiceImpl implements AuthService {
 
     // Mint jwt and create refresh token
     const result = {
-      jwt: await mintJwt({}, this.jwtSecret, credential.userId.toString()),
+      jwt: await mintJwt({
+        payload: {},
+        secret: this.jwtSecret,
+        issuer: this.domain,
+        subject: credential.userId.toString(),
+        audience: this.domain,
+      }),
       refreshToken: await generateSecureRandomToken(),
     };
 
@@ -99,7 +111,8 @@ class AuthServiceImpl implements AuthService {
 
 export function createAuthService(
   authRepository: AuthRepository,
+  domain: string,
   jwtSecret: string,
 ): AuthService {
-  return new AuthServiceImpl(authRepository, jwtSecret);
+  return new AuthServiceImpl(authRepository, domain, jwtSecret);
 }

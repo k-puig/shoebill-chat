@@ -18,5 +18,6 @@ export function loadConfig(
     jwtSecret: e.JWT_SECRET,
     valkeyPassword: e.VALKEY_PASSWORD,
     shoebillInitCode: e.SHOEBILL_INIT_CODE,
+    shoebillDomain: e.SHOEBILL_DOMAIN,
   });
 }

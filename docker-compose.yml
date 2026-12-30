@@ -27,6 +27,7 @@ services:
       - JWT_SECRET=${JWT_SECRET}
       - VALKEY_PASSWORD=${VALKEY_PASSWORD}
       - SHOEBILL_INIT_CODE=${SHOEBILL_INIT_CODE}
+      - SHOEBILL_DOMAIN=${SHOEBILL_DOMAIN}
     depends_on:
       shoebill-db:
         condition: service_healthy

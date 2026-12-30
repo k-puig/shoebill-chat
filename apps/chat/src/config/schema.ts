@@ -6,6 +6,7 @@ export const envSchema = z.object({
   JWT_SECRET: z.string().min(32),
   VALKEY_PASSWORD: z.string().min(32),
   SHOEBILL_INIT_CODE: z.string().min(12),
+  SHOEBILL_DOMAIN: z.hostname(),
 });
 
 export interface Config {
@@ -14,4 +15,5 @@ export interface Config {
   jwtSecret: string;
   valkeyPassword: string;
   shoebillInitCode: string;
+  shoebillDomain: string;
 }
