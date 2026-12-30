@@ -75,7 +75,7 @@ class AuthServiceImpl implements AuthService {
 
     const parsed = await loginTokensSchema.safeParseAsync(result);
     if (!parsed.success) {
-      console.log("failed to parse login tokens");
+      console.error("failed to parse login tokens");
       return { success: false, error: "error_making_tokens" };
     }
 
@@ -90,7 +90,7 @@ class AuthServiceImpl implements AuthService {
 
     // Sanity check returned data is expected
     if (refreshResult.length !== 1) {
-      console.log(
+      console.error(
         `returned entries on db update is not 1: ${refreshResult.length}`,
       );
       return { success: false, error: "error_making_tokens" };
@@ -101,7 +101,7 @@ class AuthServiceImpl implements AuthService {
       refreshEntry.userId !== credential.userId ||
       refreshEntry.rtoken !== result.refreshToken
     ) {
-      console.log("returned entry does not match expected data");
+      console.error("returned entry does not match expected data");
       return { success: false, error: "error_making_tokens" };
     }
 
