@@ -39,7 +39,11 @@ app.get("/", async (c) => {
 });
 
 const authRepository = createAuthRepository(db);
-const authService = createAuthService(authRepository, config.jwtSecret);
+const authService = createAuthService(
+  authRepository,
+  config.shoebillDomain,
+  config.jwtSecret,
+);
 
 const guildRepository = createGuildRepository(db);
 const guildService = createGuildService(guildRepository);
@@ -55,7 +59,9 @@ app.route("/guild", guildRouter(guildService));
 app.route("/message", messageRouter(messageService));
 app.route("/user", userRouter(userService));
 
-console.log(`Starting shoebill chat server on port ${config.port}`);
+console.log(
+  `Starting shoebill chat server (${config.shoebillDomain}) on port ${config.port}`,
+);
 Bun.serve({
   port: config.port,
   fetch: app.fetch,
