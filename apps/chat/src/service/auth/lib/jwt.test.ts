@@ -2,7 +2,7 @@ import { describe, expect, test } from "bun:test";
 
 import { mintJwt, verifyJwt } from "./jwt";
 
-describe("jwt", () => {
+describe("jwt.ts", () => {
   test("jwt verification fails on expiry", async () => {
     const secret = "hi";
     const jwt = await mintJwt({
