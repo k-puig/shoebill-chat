@@ -28,6 +28,11 @@ describe("AuthService", () => {
           },
         ],
       ),
+      getUserRefreshTokenByToken: function (
+        rtoken: string,
+      ): Promise<{ userId: string; rtoken: string; expires: Date }[]> {
+        throw new Error("Function not implemented.");
+      },
     };
 
     const authService = createAuthService(authRepo, "hi.com", jwtSecret);

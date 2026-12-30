@@ -27,6 +27,7 @@ export interface AuthRepository {
     token: string,
     expires: Date,
   ): Promise<UserRefreshToken[]>;
+  getUserRefreshTokenByToken(rtoken: string): Promise<UserRefreshToken[]>;
 }
 
 class AuthRepositoryImpl implements AuthRepository {
@@ -70,6 +71,16 @@ class AuthRepositoryImpl implements AuthRepository {
       });
 
     return z.array(userRefreshTokenSchema).parse(result);
+  }
+
+  async getUserRefreshTokenByToken(
+    rtoken: string,
+  ): Promise<UserRefreshToken[]> {
+    // const result = await this.db
+    //   .select()
+    //   .from(userRefreshTokensTable)
+    //   .where(eq(userRefreshTokensTable.rtoken, rtoken));
+    throw new Error("Method not implemented.");
   }
 }
 

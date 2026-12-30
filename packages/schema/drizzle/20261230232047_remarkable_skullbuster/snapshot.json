@@ -1,7 +1,7 @@
 {
   "version": "8",
   "dialect": "postgres",
-  "id": "0f325818-b807-4b0f-95ff-b734af4aced3",
+  "id": "e5dc8dc7-3f6c-4f6a-aa63-76daf99870ed",
   "prevIds": [
     "00000000-0000-0000-0000-000000000000"
   ],
@@ -17,25 +17,13 @@
     },
     {
       "isRlsEnabled": false,
-      "name": "channel",
-      "entityType": "tables",
-      "schema": "public"
-    },
-    {
-      "isRlsEnabled": false,
       "name": "guild",
       "entityType": "tables",
       "schema": "public"
     },
     {
       "isRlsEnabled": false,
-      "name": "message_reaction",
-      "entityType": "tables",
-      "schema": "public"
-    },
-    {
-      "isRlsEnabled": false,
-      "name": "message",
+      "name": "user_profile",
       "entityType": "tables",
       "schema": "public"
     },
@@ -53,83 +41,21 @@
     },
     {
       "isRlsEnabled": false,
-      "name": "user_profile",
+      "name": "message_reaction",
       "entityType": "tables",
       "schema": "public"
     },
     {
-      "type": "bigint",
-      "typeSchema": null,
-      "notNull": true,
-      "dimensions": 0,
-      "default": null,
-      "generated": null,
-      "identity": {
-        "type": "always",
-        "name": "channel_id_seq",
-        "increment": "1",
-        "startWith": "1",
-        "minValue": "1",
-        "maxValue": "9223372036854775807",
-        "cache": 1,
-        "cycle": false
-      },
-      "name": "id",
-      "entityType": "columns",
-      "schema": "public",
-      "table": "channel"
+      "isRlsEnabled": false,
+      "name": "message",
+      "entityType": "tables",
+      "schema": "public"
     },
     {
-      "type": "varchar(255)",
-      "typeSchema": null,
-      "notNull": true,
-      "dimensions": 0,
-      "default": null,
-      "generated": null,
-      "identity": null,
-      "name": "name",
-      "entityType": "columns",
-      "schema": "public",
-      "table": "channel"
-    },
-    {
-      "type": "varchar(255)",
-      "typeSchema": null,
-      "notNull": false,
-      "dimensions": 0,
-      "default": null,
-      "generated": null,
-      "identity": null,
-      "name": "description",
-      "entityType": "columns",
-      "schema": "public",
-      "table": "channel"
-    },
-    {
-      "type": "channel_type",
-      "typeSchema": "public",
-      "notNull": false,
-      "dimensions": 0,
-      "default": "'text'",
-      "generated": null,
-      "identity": null,
-      "name": "type",
-      "entityType": "columns",
-      "schema": "public",
-      "table": "channel"
-    },
-    {
-      "type": "bigint",
-      "typeSchema": null,
-      "notNull": false,
-      "dimensions": 0,
-      "default": null,
-      "generated": null,
-      "identity": null,
-      "name": "guild_id",
-      "entityType": "columns",
-      "schema": "public",
-      "table": "channel"
+      "isRlsEnabled": false,
+      "name": "channel",
+      "entityType": "tables",
+      "schema": "public"
     },
     {
       "type": "bigint",
@@ -165,6 +91,123 @@
       "entityType": "columns",
       "schema": "public",
       "table": "guild"
+    },
+    {
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "uuidv7()",
+      "generated": null,
+      "identity": null,
+      "name": "id",
+      "entityType": "columns",
+      "schema": "public",
+      "table": "user_profile"
+    },
+    {
+      "type": "varchar(50)",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "username",
+      "entityType": "columns",
+      "schema": "public",
+      "table": "user_profile"
+    },
+    {
+      "type": "varchar(500)",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "description",
+      "entityType": "columns",
+      "schema": "public",
+      "table": "user_profile"
+    },
+    {
+      "type": "varchar(50)",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "pronouns",
+      "entityType": "columns",
+      "schema": "public",
+      "table": "user_profile"
+    },
+    {
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "user_id",
+      "entityType": "columns",
+      "schema": "public",
+      "table": "user_cred"
+    },
+    {
+      "type": "varchar(255)",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "password_hash",
+      "entityType": "columns",
+      "schema": "public",
+      "table": "user_cred"
+    },
+    {
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "user_id",
+      "entityType": "columns",
+      "schema": "public",
+      "table": "user_refresh"
+    },
+    {
+      "type": "varchar(255)",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "rtoken",
+      "entityType": "columns",
+      "schema": "public",
+      "table": "user_refresh"
+    },
+    {
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "expires",
+      "entityType": "columns",
+      "schema": "public",
+      "table": "user_refresh"
     },
     {
       "type": "varchar(64)",
@@ -280,98 +323,42 @@
       "table": "message"
     },
     {
-      "type": "uuid",
-      "typeSchema": null,
-      "notNull": false,
-      "dimensions": 0,
-      "default": null,
-      "generated": null,
-      "identity": null,
-      "name": "userId",
-      "entityType": "columns",
-      "schema": "public",
-      "table": "user_cred"
-    },
-    {
-      "type": "varchar(255)",
+      "type": "bigint",
       "typeSchema": null,
       "notNull": true,
       "dimensions": 0,
       "default": null,
       "generated": null,
-      "identity": null,
-      "name": "passwordHash",
-      "entityType": "columns",
-      "schema": "public",
-      "table": "user_cred"
-    },
-    {
-      "type": "uuid",
-      "typeSchema": null,
-      "notNull": false,
-      "dimensions": 0,
-      "default": null,
-      "generated": null,
-      "identity": null,
-      "name": "userId",
-      "entityType": "columns",
-      "schema": "public",
-      "table": "user_refresh"
-    },
-    {
-      "type": "varchar(255)",
-      "typeSchema": null,
-      "notNull": true,
-      "dimensions": 0,
-      "default": null,
-      "generated": null,
-      "identity": null,
-      "name": "rtoken",
-      "entityType": "columns",
-      "schema": "public",
-      "table": "user_refresh"
-    },
-    {
-      "type": "timestamp with time zone",
-      "typeSchema": null,
-      "notNull": true,
-      "dimensions": 0,
-      "default": null,
-      "generated": null,
-      "identity": null,
-      "name": "expires",
-      "entityType": "columns",
-      "schema": "public",
-      "table": "user_refresh"
-    },
-    {
-      "type": "uuid",
-      "typeSchema": null,
-      "notNull": true,
-      "dimensions": 0,
-      "default": "uuidv7()",
-      "generated": null,
-      "identity": null,
+      "identity": {
+        "type": "always",
+        "name": "channel_id_seq",
+        "increment": "1",
+        "startWith": "1",
+        "minValue": "1",
+        "maxValue": "9223372036854775807",
+        "cache": 1,
+        "cycle": false
+      },
       "name": "id",
       "entityType": "columns",
       "schema": "public",
-      "table": "user_profile"
+      "table": "channel"
     },
     {
-      "type": "varchar(50)",
+      "type": "varchar(255)",
       "typeSchema": null,
-      "notNull": false,
+      "notNull": true,
       "dimensions": 0,
       "default": null,
       "generated": null,
       "identity": null,
-      "name": "username",
+      "name": "name",
       "entityType": "columns",
       "schema": "public",
-      "table": "user_profile"
+      "table": "channel"
     },
     {
-      "type": "varchar(500)",
+      "type": "varchar(255)",
       "typeSchema": null,
       "notNull": false,
       "dimensions": 0,
@@ -381,37 +368,67 @@
       "name": "description",
       "entityType": "columns",
       "schema": "public",
-      "table": "user_profile"
+      "table": "channel"
     },
     {
-      "type": "varchar(50)",
+      "type": "channel_type",
+      "typeSchema": "public",
+      "notNull": true,
+      "dimensions": 0,
+      "default": "'text'",
+      "generated": null,
+      "identity": null,
+      "name": "type",
+      "entityType": "columns",
+      "schema": "public",
+      "table": "channel"
+    },
+    {
+      "type": "bigint",
       "typeSchema": null,
-      "notNull": false,
+      "notNull": true,
       "dimensions": 0,
       "default": null,
       "generated": null,
       "identity": null,
-      "name": "pronouns",
+      "name": "guild_id",
       "entityType": "columns",
       "schema": "public",
-      "table": "user_profile"
+      "table": "channel"
     },
     {
       "nameExplicit": false,
       "columns": [
-        "guild_id"
+        "user_id"
       ],
       "schemaTo": "public",
-      "tableTo": "guild",
+      "tableTo": "user_profile",
       "columnsTo": [
         "id"
       ],
       "onUpdate": "NO ACTION",
       "onDelete": "NO ACTION",
-      "name": "channel_guild_id_guild_id_fkey",
+      "name": "user_cred_user_id_user_profile_id_fkey",
       "entityType": "fks",
       "schema": "public",
-      "table": "channel"
+      "table": "user_cred"
+    },
+    {
+      "nameExplicit": false,
+      "columns": [
+        "user_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "user_profile",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "NO ACTION",
+      "name": "user_refresh_user_id_user_profile_id_fkey",
+      "entityType": "fks",
+      "schema": "public",
+      "table": "user_refresh"
     },
     {
       "nameExplicit": false,
@@ -501,46 +518,19 @@
     {
       "nameExplicit": false,
       "columns": [
-        "userId"
+        "guild_id"
       ],
       "schemaTo": "public",
-      "tableTo": "user_profile",
+      "tableTo": "guild",
       "columnsTo": [
         "id"
       ],
       "onUpdate": "NO ACTION",
       "onDelete": "NO ACTION",
-      "name": "user_cred_userId_user_profile_id_fkey",
+      "name": "channel_guild_id_guild_id_fkey",
       "entityType": "fks",
       "schema": "public",
-      "table": "user_cred"
-    },
-    {
-      "nameExplicit": false,
-      "columns": [
-        "userId"
-      ],
-      "schemaTo": "public",
-      "tableTo": "user_profile",
-      "columnsTo": [
-        "id"
-      ],
-      "onUpdate": "NO ACTION",
-      "onDelete": "NO ACTION",
-      "name": "user_refresh_userId_user_profile_id_fkey",
-      "entityType": "fks",
-      "schema": "public",
-      "table": "user_refresh"
-    },
-    {
-      "columns": [
-        "id"
-      ],
-      "nameExplicit": false,
-      "name": "channel_pkey",
-      "schema": "public",
-      "table": "channel",
-      "entityType": "pks"
+      "table": "channel"
     },
     {
       "columns": [
@@ -550,6 +540,16 @@
       "name": "guild_pkey",
       "schema": "public",
       "table": "guild",
+      "entityType": "pks"
+    },
+    {
+      "columns": [
+        "id"
+      ],
+      "nameExplicit": false,
+      "name": "user_profile_pkey",
+      "schema": "public",
+      "table": "user_profile",
       "entityType": "pks"
     },
     {
@@ -567,21 +567,10 @@
         "id"
       ],
       "nameExplicit": false,
-      "name": "user_profile_pkey",
+      "name": "channel_pkey",
       "schema": "public",
-      "table": "user_profile",
+      "table": "channel",
       "entityType": "pks"
-    },
-    {
-      "nameExplicit": false,
-      "columns": [
-        "userId"
-      ],
-      "nullsNotDistinct": false,
-      "name": "user_cred_userId_key",
-      "schema": "public",
-      "table": "user_cred",
-      "entityType": "uniques"
     },
     {
       "nameExplicit": false,
@@ -592,6 +581,28 @@
       "name": "user_profile_username_key",
       "schema": "public",
       "table": "user_profile",
+      "entityType": "uniques"
+    },
+    {
+      "nameExplicit": false,
+      "columns": [
+        "user_id"
+      ],
+      "nullsNotDistinct": false,
+      "name": "user_cred_user_id_key",
+      "schema": "public",
+      "table": "user_cred",
+      "entityType": "uniques"
+    },
+    {
+      "nameExplicit": false,
+      "columns": [
+        "rtoken"
+      ],
+      "nullsNotDistinct": false,
+      "name": "user_refresh_rtoken_key",
+      "schema": "public",
+      "table": "user_refresh",
       "entityType": "uniques"
     }
   ],
