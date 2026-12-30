@@ -54,7 +54,10 @@ const messageService = createMessageService(messageRepository);
 const userRepository = createUserRepository(db);
 const userService = createUserService(userRepository);
 
-app.route("/auth", authRouter(authService));
+app.route(
+  "/auth",
+  authRouter(authService, config.shoebillDomain, config.jwtSecret),
+);
 app.route("/guild", guildRouter(guildService));
 app.route("/message", messageRouter(messageService));
 app.route("/user", userRouter(userService));

@@ -11,7 +11,7 @@ RUN nix develop .#prod -c true
 COPY . /shoebill
 
 RUN --mount=type=cache,id=shoebill-bun-cache,target=/root/.cache/bun \
-    nix develop .#prod -c bun install --frozen-lockfile
+    nix develop .#prod -c bun install -p --frozen-lockfile
 
 WORKDIR /shoebill/apps/web
 

@@ -1,10 +1,22 @@
 import { Hono } from "hono";
 import * as cookies from "hono/cookie";
+import z from "zod";
 
 import { userTokenRequest } from "./auth-schema.ts";
 import type { AuthService } from "./auth-service.ts";
+import { jwtMiddleware } from "./lib/jwt.ts";
 
-export function authRouter(authService: AuthService): Hono {
+const validShoebillJwtSchema = z.looseObject({
+  aud: z.string(),
+  iss: z.string(),
+  sub: z.string(),
+});
+
+export function authRouter(
+  authService: AuthService,
+  domain: string,
+  jwtSecret: string,
+): Hono {
   const router = new Hono().basePath("/");
 
   router.post("/token", async (c) => {
@@ -38,6 +50,17 @@ export function authRouter(authService: AuthService): Hono {
       },
       200,
     );
+  });
+
+  router.get("/whoami", jwtMiddleware(jwtSecret, domain, domain), async (c) => {
+    const parsedJwt = await validShoebillJwtSchema.safeParseAsync(
+      c.var.verifiedJwt,
+    );
+    if (!parsedJwt.success) {
+      return c.json({ message: "" }, 400);
+    }
+
+    return c.json(parsedJwt.data);
   });
 
   return router;
