@@ -1,3 +1,4 @@
+import type { MiddlewareHandler } from "hono";
 import { type JWTPayload, jwtVerify, SignJWT } from "jose";
 
 const ALGORITHM = "HS256";
@@ -16,7 +17,7 @@ async function mintJwt({
   issuer: string;
   subject: string;
   audience: string;
-  expiresIn?: string | number;
+  expiresIn?: string | number | Date;
 }): Promise<string> {
   if (!expiresIn) {
     expiresIn = "15m";
@@ -43,6 +44,10 @@ async function verifyJwt(
     issuer: issuer,
   });
   return payload;
+}
+
+function jwt(): MiddlewareHandler {
+  return async (c, next) => {};
 }
 
 export { mintJwt, verifyJwt };
