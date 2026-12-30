@@ -63,6 +63,7 @@ export function authRouter(
     return c.json(parsedJwt.data);
   });
 
+  router.post("/refresh"); // TODO: implement JWT reissuance by refresh token
   router.get("/info"); // TODO: return auth system info (i.e. has the server been seeded?)
   router.post("/init"); // TOOD: seed server with owner account if one does not exist
 
