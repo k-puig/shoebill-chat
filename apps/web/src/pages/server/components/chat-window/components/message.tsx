@@ -6,9 +6,7 @@ export function Message(messageProps: FetchMessagesResponse) {
     <div
       //TODO: Use jwt to determine and keep track of current
       //      user here.
-      className={`flex w-full min-w-0 flex-col gap-2 ${
-        messageProps.senderId === "user-1" ? "items-end" : "items-start"
-      }`}
+      className={`flex w-full min-w-0 flex-col gap-2 items-start`}
     >
       <div
         className={`flex w-full max-w-md min-w-0 flex-col gap-2 ${
