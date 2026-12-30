@@ -1,12 +1,27 @@
-import type { SuccessFailureMessageDto } from "../../lib/generic-dto/response/success-message-response.ts";
+import type { MessageRepository } from "./message-repository.ts";
 import type { SendMessageRequestDto } from "./rest-dto/request/send-message-request-dto.ts";
 import type { UpdateMessageRequestDto } from "./rest-dto/request/update-message-request-dto.ts";
 import type { FetchMessageResponseDto } from "./rest-dto/response/message-response.ts";
+import type { SuccessFailureMessageDto } from "./rest-dto/response/success-failure-message-dto.ts";
 
-//TODO: for now this mono service will be fine, but eventually i'd like to
-//      split this into it's own separate classes. Maybe flatten it one more
-//      makes maintainance way better
-export class MessageService {
+export interface MessageService {
+  sendMessage(
+    message: SendMessageRequestDto,
+  ): Promise<SuccessFailureMessageDto>;
+  fetchMessage(messageId: string): Promise<FetchMessageResponseDto>;
+  deleteMessage(messageId: string): Promise<SuccessFailureMessageDto>;
+  updateMessage(
+    message: UpdateMessageRequestDto,
+  ): Promise<SuccessFailureMessageDto>;
+}
+
+class MessageServiceImpl implements MessageService {
+  private readonly messageRepository: MessageRepository;
+
+  constructor(messageRepository: MessageRepository) {
+    this.messageRepository = messageRepository;
+  }
+
   async sendMessage(
     message: SendMessageRequestDto,
   ): Promise<SuccessFailureMessageDto> {
@@ -64,4 +79,10 @@ export class MessageService {
     };
     return response;
   }
+}
+
+export function createMessageService(
+  messageRepository: MessageRepository,
+): MessageService {
+  return new MessageServiceImpl(messageRepository);
 }

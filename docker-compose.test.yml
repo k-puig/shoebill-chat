@@ -1,0 +1,28 @@
+name: shoebill-chat-test
+
+services:
+  test:
+    image: oven/bun:1.4.5-slim
+    working_dir: /app
+    # Uses the host's node_modules, so run `bun install` first.
+    volumes:
+      - .:/app:ro
+    command: [bun, test, --preload, ./apps/chat/test/migrate.ts]
+    environment:
+      - DATABASE_URL=postgres://test:test@test-db:5432/test
+    depends_on:
+      test-db:
+        condition: service_healthy
+
+  test-db:
+    image: postgres:19-alpine
+    environment:
+      - POSTGRES_USER=test
+      - POSTGRES_DB=test
+      - POSTGRES_PASSWORD=test
+    tmpfs:
+      - /var/lib/postgresql
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "test", "-d", "test"]
+      interval: 1s
+      retries: 30

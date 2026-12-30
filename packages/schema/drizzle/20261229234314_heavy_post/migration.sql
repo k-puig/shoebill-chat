@@ -15,25 +15,31 @@ CREATE TABLE "guild" (
 CREATE TABLE "message_reaction" (
 	"emoji" varchar(64) NOT NULL,
 	"message_id" bigint NOT NULL,
-	"user_profile_id" bigint NOT NULL
+	"user_profile_id" uuid NOT NULL
 );
 --> statement-breakpoint
 CREATE TABLE "message" (
 	"id" bigint PRIMARY KEY GENERATED ALWAYS AS IDENTITY (sequence name "message_id_seq" INCREMENT BY 1 MINVALUE 1 MAXVALUE 9223372036854775807 START WITH 1 CACHE 1),
 	"contents" varchar(8000) NOT NULL,
 	"reply_id" bigint,
-	"channel_id" bigint,
-	"user_profile_id" bigint
+	"channel_id" bigint NOT NULL,
+	"user_profile_id" uuid NOT NULL
 );
 --> statement-breakpoint
 CREATE TABLE "user_cred" (
-	"userId" bigint,
+	"userId" uuid UNIQUE,
 	"passwordHash" varchar(255) NOT NULL
 );
 --> statement-breakpoint
+CREATE TABLE "user_refresh" (
+	"userId" uuid,
+	"rtoken" varchar(255) NOT NULL,
+	"expires" timestamp with time zone NOT NULL
+);
+--> statement-breakpoint
 CREATE TABLE "user_profile" (
-	"id" bigint PRIMARY KEY GENERATED ALWAYS AS IDENTITY (sequence name "user_profile_id_seq" INCREMENT BY 1 MINVALUE 1 MAXVALUE 9223372036854775807 START WITH 1 CACHE 1),
-	"name" varchar(50),
+	"id" uuid PRIMARY KEY DEFAULT uuidv7(),
+	"username" varchar(50) UNIQUE,
 	"description" varchar(500),
 	"pronouns" varchar(50)
 );
@@ -44,4 +50,5 @@ ALTER TABLE "message_reaction" ADD CONSTRAINT "message_reaction_user_profile_id_
 ALTER TABLE "message" ADD CONSTRAINT "message_reply_id_message_id_fkey" FOREIGN KEY ("reply_id") REFERENCES "message"("id");--> statement-breakpoint
 ALTER TABLE "message" ADD CONSTRAINT "message_channel_id_channel_id_fkey" FOREIGN KEY ("channel_id") REFERENCES "channel"("id");--> statement-breakpoint
 ALTER TABLE "message" ADD CONSTRAINT "message_user_profile_id_user_profile_id_fkey" FOREIGN KEY ("user_profile_id") REFERENCES "user_profile"("id");--> statement-breakpoint
-ALTER TABLE "user_cred" ADD CONSTRAINT "user_cred_userId_user_profile_id_fkey" FOREIGN KEY ("userId") REFERENCES "user_profile"("id");
+ALTER TABLE "user_cred" ADD CONSTRAINT "user_cred_userId_user_profile_id_fkey" FOREIGN KEY ("userId") REFERENCES "user_profile"("id");--> statement-breakpoint
+ALTER TABLE "user_refresh" ADD CONSTRAINT "user_refresh_userId_user_profile_id_fkey" FOREIGN KEY ("userId") REFERENCES "user_profile"("id");

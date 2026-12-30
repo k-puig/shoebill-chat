@@ -1,7 +1,7 @@
 {
   "version": "8",
   "dialect": "postgres",
-  "id": "3711a215-cc47-4884-b1ff-c67c8a1c5633",
+  "id": "0f325818-b807-4b0f-95ff-b734af4aced3",
   "prevIds": [
     "00000000-0000-0000-0000-000000000000"
   ],
@@ -42,6 +42,12 @@
     {
       "isRlsEnabled": false,
       "name": "user_cred",
+      "entityType": "tables",
+      "schema": "public"
+    },
+    {
+      "isRlsEnabled": false,
+      "name": "user_refresh",
       "entityType": "tables",
       "schema": "public"
     },
@@ -187,7 +193,7 @@
       "table": "message_reaction"
     },
     {
-      "type": "bigint",
+      "type": "uuid",
       "typeSchema": null,
       "notNull": true,
       "dimensions": 0,
@@ -250,7 +256,7 @@
     {
       "type": "bigint",
       "typeSchema": null,
-      "notNull": false,
+      "notNull": true,
       "dimensions": 0,
       "default": null,
       "generated": null,
@@ -261,9 +267,9 @@
       "table": "message"
     },
     {
-      "type": "bigint",
+      "type": "uuid",
       "typeSchema": null,
-      "notNull": false,
+      "notNull": true,
       "dimensions": 0,
       "default": null,
       "generated": null,
@@ -274,7 +280,7 @@
       "table": "message"
     },
     {
-      "type": "bigint",
+      "type": "uuid",
       "typeSchema": null,
       "notNull": false,
       "dimensions": 0,
@@ -300,22 +306,52 @@
       "table": "user_cred"
     },
     {
-      "type": "bigint",
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "userId",
+      "entityType": "columns",
+      "schema": "public",
+      "table": "user_refresh"
+    },
+    {
+      "type": "varchar(255)",
       "typeSchema": null,
       "notNull": true,
       "dimensions": 0,
       "default": null,
       "generated": null,
-      "identity": {
-        "type": "always",
-        "name": "user_profile_id_seq",
-        "increment": "1",
-        "startWith": "1",
-        "minValue": "1",
-        "maxValue": "9223372036854775807",
-        "cache": 1,
-        "cycle": false
-      },
+      "identity": null,
+      "name": "rtoken",
+      "entityType": "columns",
+      "schema": "public",
+      "table": "user_refresh"
+    },
+    {
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "name": "expires",
+      "entityType": "columns",
+      "schema": "public",
+      "table": "user_refresh"
+    },
+    {
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "uuidv7()",
+      "generated": null,
+      "identity": null,
       "name": "id",
       "entityType": "columns",
       "schema": "public",
@@ -329,7 +365,7 @@
       "default": null,
       "generated": null,
       "identity": null,
-      "name": "name",
+      "name": "username",
       "entityType": "columns",
       "schema": "public",
       "table": "user_profile"
@@ -480,6 +516,23 @@
       "table": "user_cred"
     },
     {
+      "nameExplicit": false,
+      "columns": [
+        "userId"
+      ],
+      "schemaTo": "public",
+      "tableTo": "user_profile",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "NO ACTION",
+      "name": "user_refresh_userId_user_profile_id_fkey",
+      "entityType": "fks",
+      "schema": "public",
+      "table": "user_refresh"
+    },
+    {
       "columns": [
         "id"
       ],
@@ -518,6 +571,28 @@
       "schema": "public",
       "table": "user_profile",
       "entityType": "pks"
+    },
+    {
+      "nameExplicit": false,
+      "columns": [
+        "userId"
+      ],
+      "nullsNotDistinct": false,
+      "name": "user_cred_userId_key",
+      "schema": "public",
+      "table": "user_cred",
+      "entityType": "uniques"
+    },
+    {
+      "nameExplicit": false,
+      "columns": [
+        "username"
+      ],
+      "nullsNotDistinct": false,
+      "name": "user_profile_username_key",
+      "schema": "public",
+      "table": "user_profile",
+      "entityType": "uniques"
     }
   ],
   "renames": []

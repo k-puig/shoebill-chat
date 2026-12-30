@@ -1,61 +1,71 @@
-import { db, migrate, userProfilesTable } from "@shoebill/schema";
+import { userProfilesTable } from "@shoebill/schema";
+import { drizzle } from "drizzle-orm/node-postgres";
+import { migrate } from "drizzle-orm/node-postgres/migrator";
 import { Hono } from "hono";
 import { logger } from "hono/logger";
 
-import { MainServiceAdapter } from "./main-service-adapter.ts";
-import type { SendMessageRequestDto } from "./service/chat/rest-dto/request/send-message-request-dto.ts";
-import type { UpdateMessageRequestDto } from "./service/chat/rest-dto/request/update-message-request-dto.ts";
+import { loadConfig } from "./config/load.ts";
+import {
+  authRouter,
+  createAuthRepository,
+  createAuthService,
+} from "./service/auth/index.ts";
+import {
+  createMessageRepository,
+  createMessageService,
+  messageRouter,
+} from "./service/chat/index.ts";
+import {
+  createGuildRepository,
+  createGuildService,
+  guildRouter,
+} from "./service/guilds/index.ts";
+import {
+  createUserRepository,
+  createUserService,
+  userRouter,
+} from "./service/users/index.ts";
 
+const config = loadConfig();
+
+const db = drizzle(config.dbUrl);
 await migrate(db, { migrationsFolder: "./drizzle" });
 
 const app = new Hono().basePath("/api/v1");
-const serviceAdapter = new MainServiceAdapter();
 app.use(logger());
 
 app.get("/", async (c) => {
-  if (c.req.query("test-db") === "1") {
-    const [profile] = await db
-      .insert(userProfilesTable)
-      .values({ name: "DB connection test" })
-      .returning({ id: userProfilesTable.id });
-    return c.json(profile, 201);
-  }
-
   return c.json({ text: "Hello world" });
 });
-app.get("/user/:id", async (c) => {
-  const id = c.req.param("id");
-  const user = await serviceAdapter.fetchUser(id);
-  return c.json(user);
-});
-app.get("/message/:id", async (c) => {
-  const id = c.req.param("id");
-  const message = await serviceAdapter.fetchMessage(id);
-  return c.json(message);
-});
-app.post("/message", async (c) => {
-  const message = await c.req.json<SendMessageRequestDto>();
 
-  const response = await serviceAdapter.sendMessage(message);
-  if (response.success) c.status(200);
-  return c.json(response);
-});
-app.delete("/message/:id", async (c) => {
-  const messageId = c.req.param("id");
+const authRepository = createAuthRepository(db);
+const authService = createAuthService(
+  authRepository,
+  config.shoebillDomain,
+  config.jwtSecret,
+);
 
-  const response = await serviceAdapter.deleteMessage(messageId);
-  if (response.message) c.status(200);
-  return c.json(response);
-});
-app.patch("/message/:id", async (c) => {
-  const message = await c.req.json<UpdateMessageRequestDto>();
+const guildRepository = createGuildRepository(db);
+const guildService = createGuildService(guildRepository);
 
-  const response = await serviceAdapter.updateMessage(message);
-  if (response.success) c.status(200);
-  return c.json(response);
-});
+const messageRepository = createMessageRepository(db);
+const messageService = createMessageService(messageRepository);
 
+const userRepository = createUserRepository(db);
+const userService = createUserService(userRepository);
+
+app.route(
+  "/auth",
+  authRouter(authService, config.shoebillDomain, config.jwtSecret),
+);
+app.route("/guild", guildRouter(guildService));
+app.route("/message", messageRouter(messageService));
+app.route("/user", userRouter(userService));
+
+console.log(
+  `Starting shoebill chat server (${config.shoebillDomain}) on port ${config.port}`,
+);
 Bun.serve({
-  port: 3000,
+  port: config.port,
   fetch: app.fetch,
 });

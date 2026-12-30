@@ -11,14 +11,14 @@ RUN nix develop .#prod -c true
 COPY . .
 
 RUN --mount=type=cache,id=shoebill-bun-cache,target=/root/.cache/bun \
-    nix develop .#prod -c bun install --frozen-lockfile
+    nix develop .#prod -c bun install -p --frozen-lockfile
 
 WORKDIR /shoebill/apps/sockets
 RUN nix develop .#prod -c bun build src/main.ts \
     --target=bun \
     --outfile=dist/main.js
 
-FROM oven/bun:1.4.4-slim
+FROM oven/bun:1.4.5-slim
 
 WORKDIR /app
 

@@ -7,13 +7,24 @@
     "typecheck": "bun check"
   },
   "devDependencies": {
-    "@types/bun": "latest"
+    "@types/bun": "latest",
+    "@types/pg": "^8.23.1",
+    "argon2": "^0.45.3",
+    "drizzle-kit": "^1.0.0-rc.6",
+    "tsx": "^4.23.15"
   },
   "peerDependencies": {
     "typescript": "^7"
   },
   "dependencies": {
+    "@hono/swagger-ui": "^0.6.5",
+    "@hono/zod-openapi": "^1.7.0",
     "@shoebill/schema": "workspace:*",
-    "hono": "^4.13.21"
+    "dotenv": "^18.0.10",
+    "drizzle-orm": "^1.0.0-rc.6",
+    "hono": "^5.0.6",
+    "jose": "^6.2.18",
+    "pg": "^8.23.1",
+    "zod": "^4.6.7"
   }
 }

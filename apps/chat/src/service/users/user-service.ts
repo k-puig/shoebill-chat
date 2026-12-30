@@ -1,6 +1,18 @@
 import type { FetchUserResponse } from "./rest-dto/responses/fetch-user-response.ts";
+import type { UserRepository } from "./user-repository.ts";
 
-export class UserService {
+export interface UserService {
+  fetchUser(userId: string): Promise<FetchUserResponse>;
+  fetchUsers(serverId: string): Promise<FetchUserResponse[]>;
+}
+
+class UserServiceImpl implements UserService {
+  private readonly userRepository: UserRepository;
+
+  constructor(userRepository: UserRepository) {
+    this.userRepository = userRepository;
+  }
+
   async fetchUser(userId: string): Promise<FetchUserResponse> {
     //TODO: needs more business logic like DB and shit
     console.log(`TODO: NEEDS TO USE THE GIVEN USERID ${userId}`);
@@ -28,4 +40,8 @@ export class UserService {
     result.push(templateUser);
     return result;
   }
+}
+
+export function createUserService(userRepository: UserRepository): UserService {
+  return new UserServiceImpl(userRepository);
 }
