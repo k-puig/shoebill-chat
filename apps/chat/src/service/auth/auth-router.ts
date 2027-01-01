@@ -1,5 +1,4 @@
 import { Hono } from "hono";
-import * as cookies from "hono/cookie";
 import z from "zod";
 
 import { userTokenRequest } from "./auth-schema.ts";
@@ -78,7 +77,6 @@ export function authRouter(
   });
 
   router.get("/info"); // TODO: return auth system info (i.e. has the server been seeded?)
-  router.post("/init"); // TOOD: seed server with owner account if one does not exist
 
   return router;
 }

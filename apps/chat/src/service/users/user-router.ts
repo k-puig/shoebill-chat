@@ -11,5 +11,7 @@ export function userRouter(userService: UserService): Hono {
     return c.json(user);
   });
 
+  router.post("/init"); // TOOD: seed server with owner account if one does not exist
+
   return router;
 }
