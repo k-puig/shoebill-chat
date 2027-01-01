@@ -28,14 +28,19 @@ describe("AuthService", () => {
           },
         ],
       ),
-      getUserRefreshTokenByToken: function (
+      getRefreshTokenDataByToken: function (
         rtoken: string,
       ): Promise<{ userId: string; rtoken: string; expires: Date }[]> {
         throw new Error("Function not implemented.");
       },
     };
 
-    const authService = createAuthService(authRepo, "hi.com", jwtSecret);
+    const authService = createAuthService({
+      authRepository: authRepo,
+      domain: "hi.com",
+      shoebillInitCode: "init-code",
+      jwtSecret,
+    });
     const tokens = await authService.login("kevin", "hi"); // hi
     expect(tokens.success).toBeTrue();
     expect(tokens).toHaveProperty("token");

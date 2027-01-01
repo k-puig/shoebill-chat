@@ -112,6 +112,13 @@ describe("jwt.ts", () => {
       throw new Error("expected error");
     });
 
+    app.onError((err, c) => {
+      if (err.message !== "expected error") {
+        console.error(err);
+      }
+      return c.text("Internal Server Error", 500);
+    });
+
     const jwt = await mintJwt({
       payload: {},
       secret: secret,

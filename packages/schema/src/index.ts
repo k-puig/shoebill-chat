@@ -1,8 +1,4 @@
-export { channelsTable, channelTypesEnum } from "./db/schema/channel.ts";
-export { guildsTable } from "./db/schema/guild.ts";
-export { messagesTable, messageReactionsTable } from "./db/schema/message.ts";
-export {
-  userCredentialsTable,
-  userRefreshTokensTable,
-} from "./db/schema/user-credentials.ts";
-export { userProfilesTable } from "./db/schema/user-profile.ts";
+export { channels, channelTypesEnum } from "./db/schema/channel.ts";
+export { guilds } from "./db/schema/guild.ts";
+export { messages, messageReactions } from "./db/schema/message.ts";
+export { users, refreshTokens } from "./db/schema/user.ts";

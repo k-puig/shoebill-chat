@@ -1,24 +1,17 @@
-import {
-  userCredentialsTable,
-  userProfilesTable,
-  userRefreshTokensTable,
-} from "@shoebill/schema";
-import { eq, getColumns } from "drizzle-orm";
+import { refreshTokens, users } from "@shoebill/schema";
+import { eq } from "drizzle-orm";
 import type { NodePgDatabase } from "drizzle-orm/node-postgres";
-import z from "zod";
 
-const userCredentialsSchema = z.object({
-  userId: z.uuidv7(),
-  passwordHash: z.string(),
-});
-type UserCredentials = z.infer<typeof userCredentialsSchema>;
+type UserCredentials = {
+  userId: string;
+  passwordHash: string;
+};
 
-const userRefreshTokenSchema = z.object({
-  userId: z.uuidv7(),
-  rtoken: z.base64(),
-  expires: z.date(),
-});
-type UserRefreshToken = z.infer<typeof userRefreshTokenSchema>;
+type UserRefreshToken = {
+  userId: string;
+  rtoken: string;
+  expires: Date;
+};
 
 export interface AuthRepository {
   getUserCredentialsFromUsername(username: string): Promise<UserCredentials[]>;
@@ -27,7 +20,7 @@ export interface AuthRepository {
     token: string,
     expires: Date,
   ): Promise<UserRefreshToken[]>;
-  getUserRefreshTokenByToken(rtoken: string): Promise<UserRefreshToken[]>;
+  getRefreshTokenDataByToken(rtoken: string): Promise<UserRefreshToken[]>;
 }
 
 class AuthRepositoryImpl implements AuthRepository {
@@ -41,15 +34,11 @@ class AuthRepositoryImpl implements AuthRepository {
     username: string,
   ): Promise<UserCredentials[]> {
     const credentials = await this.db
-      .select(getColumns(userCredentialsTable))
-      .from(userCredentialsTable)
-      .innerJoin(
-        userProfilesTable,
-        eq(userCredentialsTable.userId, userProfilesTable.id),
-      )
-      .where(eq(userProfilesTable.username, username));
+      .select({ userId: users.id, passwordHash: users.passwordHash })
+      .from(users)
+      .where(eq(users.username, username));
 
-    return z.array(userCredentialsSchema).parse(credentials);
+    return credentials;
   }
 
   async createRefreshToken(
@@ -58,29 +47,29 @@ class AuthRepositoryImpl implements AuthRepository {
     expires: Date,
   ): Promise<UserRefreshToken[]> {
     const result = await this.db
-      .insert(userRefreshTokensTable)
+      .insert(refreshTokens)
       .values({
         userId: userId,
         rtoken: token,
         expires: expires,
       })
       .returning({
-        userId: userRefreshTokensTable.userId,
-        rtoken: userRefreshTokensTable.rtoken,
-        expires: userRefreshTokensTable.expires,
+        userId: refreshTokens.userId,
+        rtoken: refreshTokens.rtoken,
+        expires: refreshTokens.expires,
       });
 
-    return z.array(userRefreshTokenSchema).parse(result);
+    return result;
   }
 
-  async getUserRefreshTokenByToken(
+  async getRefreshTokenDataByToken(
     rtoken: string,
   ): Promise<UserRefreshToken[]> {
-    // const result = await this.db
-    //   .select()
-    //   .from(userRefreshTokensTable)
-    //   .where(eq(userRefreshTokensTable.rtoken, rtoken));
-    throw new Error("Method not implemented.");
+    const result = await this.db
+      .select()
+      .from(refreshTokens)
+      .where(eq(refreshTokens.rtoken, rtoken));
+    return result;
   }
 }
 

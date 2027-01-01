@@ -22,20 +22,24 @@ type LoginResult =
 
 export interface AuthService {
   login(username: string, password: string): Promise<LoginResult>;
+  refresh(rtoken: string): Promise<void>;
 }
 
 class AuthServiceImpl implements AuthService {
   private readonly authRepository: AuthRepository;
   private readonly domain: string;
+  private readonly shoebillInitCode: string;
   private readonly jwtSecret: string;
 
   constructor(
     authRepository: AuthRepository,
     domain: string,
+    shoebillInitCode: string,
     jwtSecret: string,
   ) {
     this.authRepository = authRepository;
     this.domain = domain;
+    this.shoebillInitCode = shoebillInitCode;
     this.jwtSecret = jwtSecret;
   }
 
@@ -107,12 +111,22 @@ class AuthServiceImpl implements AuthService {
 
     return { success: true, token: parsed.data };
   }
+
+  async refresh(rtoken: string): Promise<void> {
+    const token = await this.authRepository.getRefreshTokenDataByToken(rtoken);
+  }
 }
 
-export function createAuthService(
-  authRepository: AuthRepository,
-  domain: string,
-  jwtSecret: string,
-): AuthService {
-  return new AuthServiceImpl(authRepository, domain, jwtSecret);
+export function createAuthService(deps: {
+  authRepository: AuthRepository;
+  domain: string;
+  shoebillInitCode: string;
+  jwtSecret: string;
+}): AuthService {
+  return new AuthServiceImpl(
+    deps.authRepository,
+    deps.domain,
+    deps.shoebillInitCode,
+    deps.jwtSecret,
+  );
 }

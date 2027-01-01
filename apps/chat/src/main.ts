@@ -1,4 +1,4 @@
-import { userProfilesTable } from "@shoebill/schema";
+import { users } from "@shoebill/schema";
 import { drizzle } from "drizzle-orm/node-postgres";
 import { migrate } from "drizzle-orm/node-postgres/migrator";
 import { Hono } from "hono";
@@ -39,11 +39,12 @@ app.get("/", async (c) => {
 });
 
 const authRepository = createAuthRepository(db);
-const authService = createAuthService(
+const authService = createAuthService({
   authRepository,
-  config.shoebillDomain,
-  config.jwtSecret,
-);
+  domain: config.shoebillDomain,
+  shoebillInitCode: config.shoebillInitCode,
+  jwtSecret: config.jwtSecret,
+});
 
 const guildRepository = createGuildRepository(db);
 const guildService = createGuildService(guildRepository);

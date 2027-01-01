@@ -12,6 +12,10 @@ const validShoebillJwtSchema = z.looseObject({
   sub: z.string(),
 });
 
+const refreshTokenRequestSchema = z.object({
+  rtoken: z.base64(),
+});
+
 export function authRouter(
   authService: AuthService,
   domain: string,
@@ -63,7 +67,16 @@ export function authRouter(
     return c.json(parsedJwt.data);
   });
 
-  router.post("/refresh"); // TODO: implement JWT reissuance by refresh token
+  router.post("/refresh", async (c) => {
+    const parsedToken = await refreshTokenRequestSchema.safeParseAsync(
+      await c.req.json(),
+    );
+    if (!parsedToken.success) {
+      return c.json({ message: "bad token" }, 400);
+    }
+    await authService.refresh(parsedToken.data.rtoken);
+  });
+
   router.get("/info"); // TODO: return auth system info (i.e. has the server been seeded?)
   router.post("/init"); // TOOD: seed server with owner account if one does not exist
 
